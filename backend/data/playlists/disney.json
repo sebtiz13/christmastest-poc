@@ -1,0 +1,300 @@
+{
+  "name": "🏰 Disney (VF)",
+  "order": 70,
+  "tracks": [
+    {
+      "id": "hakuna-matata-le-roi-lion",
+      "title": "Hakuna Matata",
+      "artist": "Le Roi Lion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-histoire-de-la-vie-le-roi-lion",
+      "title": "L'Histoire de la vie",
+      "artist": "Le Roi Lion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-voudrais-deja-etre-roi-le-roi-lion",
+      "title": "Je voudrais déjà être roi",
+      "artist": "Le Roi Lion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-amour-brille-sous-les-etoiles-le-roi-lion",
+      "title": "L'Amour brille sous les étoiles",
+      "artist": "Le Roi Lion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "soyez-pretes-le-roi-lion",
+      "title": "Soyez prêtes",
+      "artist": "Le Roi Lion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "liberee-delivree-la-reine-des-neiges",
+      "title": "Libérée, délivrée",
+      "artist": "La Reine des neiges",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-voudrais-un-bonhomme-de-neige-la-reine-des-neiges",
+      "title": "Je voudrais un bonhomme de neige",
+      "artist": "La Reine des neiges",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "en-ete-la-reine-des-neiges",
+      "title": "En été",
+      "artist": "La Reine des neiges",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-renouveau-la-reine-des-neiges",
+      "title": "Le Renouveau",
+      "artist": "La Reine des neiges",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "dans-un-autre-monde-la-reine-des-neiges-2",
+      "title": "Dans un autre monde",
+      "artist": "La Reine des neiges 2",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sous-l-ocean-la-petite-sirene",
+      "title": "Sous l'océan",
+      "artist": "La Petite Sirène",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "partir-la-bas-la-petite-sirene",
+      "title": "Partir là-bas",
+      "artist": "La Petite Sirène",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "embrasse-la-la-petite-sirene",
+      "title": "Embrasse-la",
+      "artist": "La Petite Sirène",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ce-reve-bleu-aladdin",
+      "title": "Ce rêve bleu",
+      "artist": "Aladdin",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-suis-ton-meilleur-ami-aladdin",
+      "title": "Je suis ton meilleur ami",
+      "artist": "Aladdin",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "prince-ali-aladdin",
+      "title": "Prince Ali",
+      "artist": "Aladdin",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "c-est-la-fete-la-belle-et-la-bete",
+      "title": "C'est la fête",
+      "artist": "La Belle et la Bête",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "histoire-eternelle-la-belle-et-la-bete",
+      "title": "Histoire éternelle",
+      "artist": "La Belle et la Bête",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "belle-la-belle-et-la-bete",
+      "title": "Belle",
+      "artist": "La Belle et la Bête",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "il-en-faut-peu-pour-etre-heureux-le-livre-de-la-jungle",
+      "title": "Il en faut peu pour être heureux",
+      "artist": "Le Livre de la jungle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "etre-un-homme-comme-vous-le-livre-de-la-jungle",
+      "title": "Être un homme comme vous",
+      "artist": "Le Livre de la jungle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "aie-confiance-le-livre-de-la-jungle",
+      "title": "Aie confiance",
+      "artist": "Le Livre de la jungle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "comme-un-homme-mulan",
+      "title": "Comme un homme",
+      "artist": "Mulan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "reflexion-mulan",
+      "title": "Réflexion",
+      "artist": "Mulan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "de-zero-en-heros-hercule",
+      "title": "De zéro en héros",
+      "artist": "Hercule",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-air-du-vent-pocahontas",
+      "title": "L'Air du vent",
+      "artist": "Pocahontas",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tout-le-monde-veut-devenir-un-cat-les-aristochats",
+      "title": "Tout le monde veut devenir un cat",
+      "artist": "Les Aristochats",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "gammes-et-arpeges-les-aristochats",
+      "title": "Gammes et arpèges",
+      "artist": "Les Aristochats",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "supercalifragilisticexpialidocious-mary-poppins",
+      "title": "Supercalifragilisticexpialidocious",
+      "artist": "Mary Poppins",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "un-morceau-de-sucre-mary-poppins",
+      "title": "Un morceau de sucre",
+      "artist": "Mary Poppins",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bibbidi-bobbidi-boo-cendrillon",
+      "title": "Bibbidi-Bobbidi-Boo",
+      "artist": "Cendrillon",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "heigh-ho-blanche-neige-et-les-sept-nains",
+      "title": "Heigh-Ho",
+      "artist": "Blanche-Neige et les Sept Nains",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "un-jour-mon-prince-viendra-blanche-neige-et-les-sept-nains",
+      "title": "Un jour mon prince viendra",
+      "artist": "Blanche-Neige et les Sept Nains",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "quand-on-prie-la-bonne-etoile-pinocchio",
+      "title": "Quand on prie la bonne étoile",
+      "artist": "Pinocchio",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ou-est-la-vraie-vie-raiponce",
+      "title": "Où est la vraie vie ?",
+      "artist": "Raiponce",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-veux-y-croire-raiponce",
+      "title": "Je veux y croire",
+      "artist": "Raiponce",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-bleu-lumiere-vaiana",
+      "title": "Le Bleu lumière",
+      "artist": "Vaiana",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ne-parlons-pas-de-bruno-encanto",
+      "title": "Ne parlons pas de Bruno",
+      "artist": "Encanto",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sous-pression-encanto",
+      "title": "Sous pression",
+      "artist": "Encanto",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ne-m-oublie-pas-coco",
+      "title": "Ne m'oublie pas",
+      "artist": "Coco",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-suis-ton-ami-toy-story",
+      "title": "Je suis ton ami",
+      "artist": "Toy Story",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "cruella-d-enfer-les-101-dalmatiens",
+      "title": "Cruella d'Enfer",
+      "artist": "Les 101 Dalmatiens",
+      "previewUrl": "",
+      "coverUrl": ""
+    }
+  ]
+}

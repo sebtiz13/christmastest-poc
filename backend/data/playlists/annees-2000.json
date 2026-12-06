@@ -1,0 +1,706 @@
+{
+  "name": "📀 Années 2000",
+  "order": 40,
+  "tracks": [
+    {
+      "id": "ces-soirees-la-yannick",
+      "title": "Ces soirées-là",
+      "artist": "Yannick",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "lady-hear-me-tonight-modjo",
+      "title": "Lady (Hear Me Tonight)",
+      "artist": "Modjo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "jardin-d-hiver-henri-salvador",
+      "title": "Jardin d'hiver",
+      "artist": "Henri Salvador",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-vent-nous-portera-noir-desir",
+      "title": "Le Vent nous portera",
+      "artist": "Noir Désir",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sous-le-vent-garou",
+      "title": "Sous le vent",
+      "artist": "Garou",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "seul-garou",
+      "title": "Seul",
+      "artist": "Garou",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "femme-like-u-k-maro",
+      "title": "Femme like U",
+      "artist": "K-Maro",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "respire-mickey-3d",
+      "title": "Respire",
+      "artist": "Mickey 3D",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tout-le-bonheur-du-monde-sinsemilia",
+      "title": "Tout le bonheur du monde",
+      "artist": "Sinsemilia",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "j-ai-demande-a-la-lune-indochine",
+      "title": "J'ai demandé à la lune",
+      "artist": "Indochine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mon-cur-mon-amour-anais",
+      "title": "Mon cœur, mon amour",
+      "artist": "Anaïs",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "les-mots-mylene-farmer",
+      "title": "Les Mots",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "les-rois-du-monde-romeo-et-juliette",
+      "title": "Les Rois du monde",
+      "artist": "Roméo et Juliette",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-envie-d-aimer-daniel-levi",
+      "title": "L'Envie d'aimer",
+      "artist": "Daniel Lévi",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "hey-oh-tragedie",
+      "title": "Hey Oh",
+      "artist": "Tragédie",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sexy-pour-moi-tragedie",
+      "title": "Sexy pour moi",
+      "artist": "Tragédie",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "un-monde-parfait-ilona-mitrecey",
+      "title": "Un monde parfait",
+      "artist": "Ilona Mitrecey",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ma-philosophie-amel-bent",
+      "title": "Ma philosophie",
+      "artist": "Amel Bent",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ne-retiens-pas-tes-larmes-amel-bent",
+      "title": "Ne retiens pas tes larmes",
+      "artist": "Amel Bent",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "manhattan-kaboul-renaud",
+      "title": "Manhattan-Kaboul",
+      "artist": "Renaud",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "moi-lolita-alizee",
+      "title": "Moi... Lolita",
+      "artist": "Alizée",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "j-en-ai-marre-alizee",
+      "title": "J'en ai marre !",
+      "artist": "Alizée",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tu-es-foutu-in-grid",
+      "title": "Tu es foutu",
+      "artist": "In-Grid",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "relax-take-it-easy-mika",
+      "title": "Relax, Take It Easy",
+      "artist": "Mika",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "grace-kelly-mika",
+      "title": "Grace Kelly",
+      "artist": "Mika",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "dragostea-din-tei-o-zone",
+      "title": "Dragostea din tei",
+      "artist": "O-Zone",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ella-elle-l-a-kate-ryan",
+      "title": "Ella elle l'a",
+      "artist": "Kate Ryan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "desenchantee-kate-ryan",
+      "title": "Désenchantée",
+      "artist": "Kate Ryan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "pas-le-temps-faf-larage",
+      "title": "Pas le temps",
+      "artist": "Faf Larage",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-lettre-renan-luce",
+      "title": "La Lettre",
+      "artist": "Renan Luce",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "louxor-j-adore-philippe-katerine",
+      "title": "Louxor j'adore",
+      "artist": "Philippe Katerine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "parce-qu-on-sait-jamais-christophe-mae",
+      "title": "Parce qu'on sait jamais",
+      "artist": "Christophe Maé",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "on-s-attache-christophe-mae",
+      "title": "On s'attache",
+      "artist": "Christophe Maé",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tourner-ma-page-jenifer",
+      "title": "Tourner ma page",
+      "artist": "Jenifer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "au-soleil-jenifer",
+      "title": "Au soleil",
+      "artist": "Jenifer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "j-attends-l-amour-jenifer",
+      "title": "J'attends l'amour",
+      "artist": "Jenifer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-musique-angelica-star-academy",
+      "title": "La Musique (Angelica)",
+      "artist": "Star Academy",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "et-puis-la-terre-a-l-unisson",
+      "title": "Et puis la terre",
+      "artist": "À l'Unisson",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-te-promets-zaho",
+      "title": "Je te promets",
+      "artist": "Zaho",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "c-est-chelou-zaho",
+      "title": "C'est chelou",
+      "artist": "Zaho",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-boulette-generation-nan-nan-diam-s",
+      "title": "La Boulette (génération nan nan)",
+      "artist": "Diam's",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "dj-diam-s",
+      "title": "DJ",
+      "artist": "Diam's",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "confessions-nocturnes-diam-s",
+      "title": "Confessions nocturnes",
+      "artist": "Diam's",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "jeune-demoiselle-diam-s",
+      "title": "Jeune demoiselle",
+      "artist": "Diam's",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ca-m-enerve-helmut-fritz",
+      "title": "Ça m'énerve",
+      "artist": "Helmut Fritz",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "comme-des-enfants-cur-de-pirate",
+      "title": "Comme des enfants",
+      "artist": "Cœur de pirate",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tombe-m-pokora",
+      "title": "Tombé",
+      "artist": "M. Pokora",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "elle-me-controle-m-pokora",
+      "title": "Elle me contrôle",
+      "artist": "M. Pokora",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "juste-une-photo-de-toi-m-pokora",
+      "title": "Juste une photo de toi",
+      "artist": "M. Pokora",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "hey-ya-outkast",
+      "title": "Hey Ya!",
+      "artist": "Outkast",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "crazy-in-love-beyonce",
+      "title": "Crazy in Love",
+      "artist": "Beyoncé",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "single-ladies-put-a-ring-on-it-beyonce",
+      "title": "Single Ladies (Put a Ring on It)",
+      "artist": "Beyoncé",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "umbrella-rihanna",
+      "title": "Umbrella",
+      "artist": "Rihanna",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "toxic-britney-spears",
+      "title": "Toxic",
+      "artist": "Britney Spears",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "hips-don-t-lie-shakira",
+      "title": "Hips Don't Lie",
+      "artist": "Shakira",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "whenever-wherever-shakira",
+      "title": "Whenever, Wherever",
+      "artist": "Shakira",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "i-gotta-feeling-the-black-eyed-peas",
+      "title": "I Gotta Feeling",
+      "artist": "The Black Eyed Peas",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "where-is-the-love-the-black-eyed-peas",
+      "title": "Where Is the Love?",
+      "artist": "The Black Eyed Peas",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "poker-face-lady-gaga",
+      "title": "Poker Face",
+      "artist": "Lady Gaga",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "just-dance-lady-gaga",
+      "title": "Just Dance",
+      "artist": "Lady Gaga",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bad-romance-lady-gaga",
+      "title": "Bad Romance",
+      "artist": "Lady Gaga",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "seven-nation-army-the-white-stripes",
+      "title": "Seven Nation Army",
+      "artist": "The White Stripes",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "in-da-club-50-cent",
+      "title": "In da Club",
+      "artist": "50 Cent",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "lose-yourself-eminem",
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "can-t-get-you-out-of-my-head-kylie-minogue",
+      "title": "Can't Get You Out of My Head",
+      "artist": "Kylie Minogue",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "rehab-amy-winehouse",
+      "title": "Rehab",
+      "artist": "Amy Winehouse",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "crazy-gnarls-barkley",
+      "title": "Crazy",
+      "artist": "Gnarls Barkley",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "hung-up-madonna",
+      "title": "Hung Up",
+      "artist": "Madonna",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mr-brightside-the-killers",
+      "title": "Mr. Brightside",
+      "artist": "The Killers",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "clocks-coldplay",
+      "title": "Clocks",
+      "artist": "Coldplay",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "viva-la-vida-coldplay",
+      "title": "Viva la Vida",
+      "artist": "Coldplay",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "i-kissed-a-girl-katy-perry",
+      "title": "I Kissed a Girl",
+      "artist": "Katy Perry",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "love-generation-bob-sinclar",
+      "title": "Love Generation",
+      "artist": "Bob Sinclar",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "world-hold-on-children-of-the-sky-bob-sinclar",
+      "title": "World, Hold On (Children of the Sky)",
+      "artist": "Bob Sinclar",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "call-on-me-eric-prydz",
+      "title": "Call on Me",
+      "artist": "Eric Prydz",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "satisfaction-benny-benassi",
+      "title": "Satisfaction",
+      "artist": "Benny Benassi",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sexy-bitch-david-guetta",
+      "title": "Sexy Bitch",
+      "artist": "David Guetta",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "when-love-takes-over-david-guetta",
+      "title": "When Love Takes Over",
+      "artist": "David Guetta",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "quelqu-un-m-a-dit-carla-bruni",
+      "title": "Quelqu'un m'a dit",
+      "artist": "Carla Bruni",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tu-trouveras-natasha-st-pier",
+      "title": "Tu trouveras",
+      "artist": "Natasha St-Pier",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "pres-de-moi-lorie",
+      "title": "Près de moi",
+      "artist": "Lorie",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "fous-ta-cagoule-fatal-bazooka",
+      "title": "Fous ta cagoule",
+      "artist": "Fatal Bazooka",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mauvaise-foi-nocturne-fatal-bazooka",
+      "title": "Mauvaise foi nocturne",
+      "artist": "Fatal Bazooka",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-chemin-kyo",
+      "title": "Le Chemin",
+      "artist": "Kyo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "derniere-danse-kyo",
+      "title": "Dernière danse",
+      "artist": "Kyo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "quelque-part-sheryfa-luna",
+      "title": "Quelque part",
+      "artist": "Sheryfa Luna",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ecris-l-histoire-gregory-lemarchal",
+      "title": "Écris l'histoire",
+      "artist": "Grégory Lemarchal",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "alors-on-danse-stromae",
+      "title": "Alors on danse",
+      "artist": "Stromae",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "jeune-et-con-saez",
+      "title": "Jeune et con",
+      "artist": "Saez",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "c-est-une-belle-journee-mylene-farmer",
+      "title": "C'est une belle journée",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "fuck-them-all-mylene-farmer",
+      "title": "Fuck Them All",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "double-je-christophe-willem",
+      "title": "Double je",
+      "artist": "Christophe Willem",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "toi-moi-gregoire",
+      "title": "Toi + moi",
+      "artist": "Grégoire",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-bien-qui-fait-mal-mikelangelo-loconte",
+      "title": "Le Bien qui fait mal",
+      "artist": "Mikelangelo Loconte",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "si-seulement-je-pouvais-lui-manquer-calogero",
+      "title": "Si seulement je pouvais lui manquer",
+      "artist": "Calogero",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "en-apesanteur-calogero",
+      "title": "En apesanteur",
+      "artist": "Calogero",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "parce-qu-on-vient-de-loin-corneille",
+      "title": "Parce qu'on vient de loin",
+      "artist": "Corneille",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ma-liberte-de-penser-florent-pagny",
+      "title": "Ma liberté de penser",
+      "artist": "Florent Pagny",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "hey-mama-the-black-eyed-peas",
+      "title": "Hey Mama",
+      "artist": "The Black Eyed Peas",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sexyback-justin-timberlake",
+      "title": "SexyBack",
+      "artist": "Justin Timberlake",
+      "previewUrl": "",
+      "coverUrl": ""
+    }
+  ]
+}

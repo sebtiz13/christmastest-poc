@@ -27,6 +27,27 @@ describe('deezer client', () => {
   });
 });
 
+describe('deezer search strategy', () => {
+  const reply = (data: unknown) => ({ ok: true, json: async () => data });
+
+  it('falls back to a free-text query when the strict one finds nothing', async () => {
+    const fetch = vi
+      .fn(async (_url: string) => reply({ data: [] }))
+      .mockResolvedValueOnce(reply({ data: [] }))
+      .mockResolvedValueOnce(reply({ data: [{ id: 9, title: 'x', preview: 'p.mp3' }] }));
+    const found = await createDeezerClient({ fetch }).search(base);
+    expect(found?.id).toBe(9);
+    expect(decodeURIComponent(fetch.mock.calls[1]![0])).toContain('q=Last Christmas Wham!');
+  });
+
+  it('uses the track own search query when there is one', async () => {
+    const fetch = vi.fn(async (_url: string) => reply({ data: [{ id: 3, title: 'x', preview: 'p.mp3' }] }));
+    await createDeezerClient({ fetch }).search({ title: 'Friends', artist: 'The Rembrandts', search: "I'll Be There for You" });
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(decodeURIComponent(fetch.mock.calls[0]![0])).toContain("q=I'll Be There for You");
+  });
+});
+
 describe('playlist', () => {
   it('validates required fields and duplicate ids', () => {
     expect(() => parsePlaylist([{ id: 'a', title: 'T' }])).toThrow(/required/);

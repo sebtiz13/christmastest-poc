@@ -1,0 +1,706 @@
+{
+  "name": "📼 Années 80",
+  "order": 20,
+  "tracks": [
+    {
+      "id": "billie-jean-michael-jackson",
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "thriller-michael-jackson",
+      "title": "Thriller",
+      "artist": "Michael Jackson",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "beat-it-michael-jackson",
+      "title": "Beat It",
+      "artist": "Michael Jackson",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "like-a-virgin-madonna",
+      "title": "Like a Virgin",
+      "artist": "Madonna",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-isla-bonita-madonna",
+      "title": "La Isla Bonita",
+      "artist": "Madonna",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "papa-don-t-preach-madonna",
+      "title": "Papa Don't Preach",
+      "artist": "Madonna",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "take-on-me-a-ha",
+      "title": "Take On Me",
+      "artist": "a-ha",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "wake-me-up-before-you-go-go-wham",
+      "title": "Wake Me Up Before You Go-Go",
+      "artist": "Wham!",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "careless-whisper-george-michael",
+      "title": "Careless Whisper",
+      "artist": "George Michael",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "girls-just-want-to-have-fun-cyndi-lauper",
+      "title": "Girls Just Want to Have Fun",
+      "artist": "Cyndi Lauper",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sweet-dreams-are-made-of-this-eurythmics",
+      "title": "Sweet Dreams (Are Made of This)",
+      "artist": "Eurythmics",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tainted-love-soft-cell",
+      "title": "Tainted Love",
+      "artist": "Soft Cell",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "don-t-you-want-me-the-human-league",
+      "title": "Don't You Want Me",
+      "artist": "The Human League",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "never-gonna-give-you-up-rick-astley",
+      "title": "Never Gonna Give You Up",
+      "artist": "Rick Astley",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "smalltown-boy-bronski-beat",
+      "title": "Smalltown Boy",
+      "artist": "Bronski Beat",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "relax-frankie-goes-to-hollywood",
+      "title": "Relax",
+      "artist": "Frankie Goes to Hollywood",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "self-control-raf",
+      "title": "Self Control",
+      "artist": "Raf",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "vamos-a-la-playa-righeira",
+      "title": "Vamos a la playa",
+      "artist": "Righeira",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "words-f-r-david",
+      "title": "Words",
+      "artist": "F. R. David",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "born-in-the-u-s-a-bruce-springsteen",
+      "title": "Born in the U.S.A.",
+      "artist": "Bruce Springsteen",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "nikita-elton-john",
+      "title": "Nikita",
+      "artist": "Elton John",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "lambada-kaoma",
+      "title": "Lambada",
+      "artist": "Kaoma",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "voyage-voyage-desireless",
+      "title": "Voyage voyage",
+      "artist": "Desireless",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ella-elle-l-a-france-gall",
+      "title": "Ella, elle l'a",
+      "artist": "France Gall",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "resiste-france-gall",
+      "title": "Résiste",
+      "artist": "France Gall",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "babacar-france-gall",
+      "title": "Babacar",
+      "artist": "France Gall",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "evidemment-france-gall",
+      "title": "Évidemment",
+      "artist": "France Gall",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "les-demons-de-minuit-images",
+      "title": "Les Démons de minuit",
+      "artist": "Images",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "partenaire-particulier-partenaire-particulier",
+      "title": "Partenaire particulier",
+      "artist": "Partenaire Particulier",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "femme-liberee-cookie-dingler",
+      "title": "Femme libérée",
+      "artist": "Cookie Dingler",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tous-les-cris-les-s-o-s-daniel-balavoine",
+      "title": "Tous les cris les S.O.S.",
+      "artist": "Daniel Balavoine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-aziza-daniel-balavoine",
+      "title": "L'Aziza",
+      "artist": "Daniel Balavoine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "vivre-ou-survivre-daniel-balavoine",
+      "title": "Vivre ou survivre",
+      "artist": "Daniel Balavoine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mademoiselle-chante-le-blues-patricia-kaas",
+      "title": "Mademoiselle chante le blues",
+      "artist": "Patricia Kaas",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mon-mec-a-moi-patricia-kaas",
+      "title": "Mon mec à moi",
+      "artist": "Patricia Kaas",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "libertine-mylene-farmer",
+      "title": "Libertine",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "pourvu-qu-elles-soient-douces-mylene-farmer",
+      "title": "Pourvu qu'elles soient douces",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sans-contrefacon-mylene-farmer",
+      "title": "Sans contrefaçon",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ainsi-soit-je-mylene-farmer",
+      "title": "Ainsi soit je...",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ouragan-stephanie-de-monaco",
+      "title": "Ouragan",
+      "artist": "Stéphanie de Monaco",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "joe-le-taxi-vanessa-paradis",
+      "title": "Joe le taxi",
+      "artist": "Vanessa Paradis",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "marcia-baila-les-rita-mitsouko",
+      "title": "Marcia Baïla",
+      "artist": "Les Rita Mitsouko",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "c-est-comme-ca-les-rita-mitsouko",
+      "title": "C'est comme ça",
+      "artist": "Les Rita Mitsouko",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-aventurier-indochine",
+      "title": "L'Aventurier",
+      "artist": "Indochine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "3e-sexe-indochine",
+      "title": "3e sexe",
+      "artist": "Indochine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "canary-bay-indochine",
+      "title": "Canary Bay",
+      "artist": "Indochine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "il-jouait-du-piano-debout-france-gall",
+      "title": "Il jouait du piano debout",
+      "artist": "France Gall",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "quand-la-musique-est-bonne-jean-jacques-goldman",
+      "title": "Quand la musique est bonne",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-te-donne-jean-jacques-goldman",
+      "title": "Je te donne",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "envole-moi-jean-jacques-goldman",
+      "title": "Envole-moi",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "encore-un-matin-jean-jacques-goldman",
+      "title": "Encore un matin",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "il-suffira-d-un-signe-jean-jacques-goldman",
+      "title": "Il suffira d'un signe",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-marche-seul-jean-jacques-goldman",
+      "title": "Je marche seul",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ca-c-est-vraiment-toi-telephone",
+      "title": "Ça (c'est vraiment toi)",
+      "artist": "Téléphone",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "un-autre-monde-telephone",
+      "title": "Un autre monde",
+      "artist": "Téléphone",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "new-york-avec-toi-telephone",
+      "title": "New York avec toi",
+      "artist": "Téléphone",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "cendrillon-telephone",
+      "title": "Cendrillon",
+      "artist": "Téléphone",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "antisocial-trust",
+      "title": "Antisocial",
+      "artist": "Trust",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "miss-maggie-renaud",
+      "title": "Miss Maggie",
+      "artist": "Renaud",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mistral-gagnant-renaud",
+      "title": "Mistral gagnant",
+      "artist": "Renaud",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "morgane-de-toi-renaud",
+      "title": "Morgane de toi",
+      "artist": "Renaud",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "viens-boire-un-p-tit-coup-a-la-maison-licence-iv",
+      "title": "Viens boire un p'tit coup à la maison",
+      "artist": "Licence IV",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "africa-rose-laurens",
+      "title": "Africa",
+      "artist": "Rose Laurens",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "nuit-de-folie-debut-de-soiree",
+      "title": "Nuit de folie",
+      "artist": "Début de Soirée",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-danse-des-canards-j-j-lionel",
+      "title": "La Danse des canards",
+      "artist": "J.J. Lionel",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "en-rouge-et-noir-jeanne-mas",
+      "title": "En rouge et noir",
+      "artist": "Jeanne Mas",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "toute-premiere-fois-jeanne-mas",
+      "title": "Toute première fois",
+      "artist": "Jeanne Mas",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tombe-pour-la-france-etienne-daho",
+      "title": "Tombé pour la France",
+      "artist": "Étienne Daho",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "week-end-a-rome-etienne-daho",
+      "title": "Week-end à Rome",
+      "artist": "Étienne Daho",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bambou-alain-chamfort",
+      "title": "Bambou",
+      "artist": "Alain Chamfort",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "belle-ile-en-mer-marie-galante-laurent-voulzy",
+      "title": "Belle-Île-en-Mer, Marie-Galante",
+      "artist": "Laurent Voulzy",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-amour-a-la-plage-niagara",
+      "title": "L'Amour à la plage",
+      "artist": "Niagara",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "amoureux-solitaires-lio",
+      "title": "Amoureux solitaires",
+      "artist": "Lio",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "elle-a-les-yeux-revolver-marc-lavoine",
+      "title": "Elle a les yeux revolver",
+      "artist": "Marc Lavoine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "puisque-tu-pars-jean-jacques-goldman",
+      "title": "Puisque tu pars",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "pump-up-the-jam-technotronic",
+      "title": "Pump Up the Jam",
+      "artist": "Technotronic",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-te-promets-johnny-hallyday",
+      "title": "Je te promets",
+      "artist": "Johnny Hallyday",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "quelque-chose-de-tennessee-johnny-hallyday",
+      "title": "Quelque chose de Tennessee",
+      "artist": "Johnny Hallyday",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "pour-le-plaisir-herbert-leonard",
+      "title": "Pour le plaisir",
+      "artist": "Herbert Léonard",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "femme-que-j-aime-jean-luc-lahaye",
+      "title": "Femme que j'aime",
+      "artist": "Jean-Luc Lahaye",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "cur-de-loup-philippe-lafontaine",
+      "title": "Cœur de loup",
+      "artist": "Philippe Lafontaine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "macumba-jean-pierre-mader",
+      "title": "Macumba",
+      "artist": "Jean-Pierre Mader",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "les-betises-sabine-paturel",
+      "title": "Les Bêtises",
+      "artist": "Sabine Paturel",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "boule-de-flipper-corynne-charby",
+      "title": "Boule de flipper",
+      "artist": "Corynne Charby",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "chacun-fait-c-qui-lui-plait-chagrin-d-amour",
+      "title": "Chacun fait (c'qui lui plaît)",
+      "artist": "Chagrin d'amour",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "disparue-jean-pierre-mader",
+      "title": "Disparue",
+      "artist": "Jean-Pierre Mader",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "on-va-s-aimer-gilbert-montagne",
+      "title": "On va s'aimer",
+      "artist": "Gilbert Montagné",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "les-lacs-du-connemara-michel-sardou",
+      "title": "Les Lacs du Connemara",
+      "artist": "Michel Sardou",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "etre-une-femme-michel-sardou",
+      "title": "Être une femme",
+      "artist": "Michel Sardou",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "pas-toi-jean-jacques-goldman",
+      "title": "Pas toi",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "helene-roch-voisine",
+      "title": "Hélène",
+      "artist": "Roch Voisine",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "kiss-prince",
+      "title": "Kiss",
+      "artist": "Prince",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "purple-rain-prince",
+      "title": "Purple Rain",
+      "artist": "Prince",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "like-a-prayer-madonna",
+      "title": "Like a Prayer",
+      "artist": "Madonna",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "eye-of-the-tiger-survivor",
+      "title": "Eye of the Tiger",
+      "artist": "Survivor",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "the-final-countdown-europe",
+      "title": "The Final Countdown",
+      "artist": "Europe",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "livin-on-a-prayer-bon-jovi",
+      "title": "Livin' on a Prayer",
+      "artist": "Bon Jovi",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "every-breath-you-take-the-police",
+      "title": "Every Breath You Take",
+      "artist": "The Police",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "time-after-time-cyndi-lauper",
+      "title": "Time After Time",
+      "artist": "Cyndi Lauper",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "i-just-called-to-say-i-love-you-stevie-wonder",
+      "title": "I Just Called to Say I Love You",
+      "artist": "Stevie Wonder",
+      "previewUrl": "",
+      "coverUrl": ""
+    }
+  ]
+}

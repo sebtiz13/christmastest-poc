@@ -39,15 +39,22 @@ export function createDeezerClient(options: DeezerOptions = {}) {
     return data;
   }
 
-  async function search(title: string, artist: string): Promise<DeezerTrack | null> {
-    const q = encodeURIComponent(`artist:"${artist}" track:"${title}"`);
-    const data = (await get(`/search?q=${q}&limit=1`)) as { data?: DeezerTrack[] };
+  async function query(q: string): Promise<DeezerTrack | null> {
+    const data = (await get(`/search?q=${encodeURIComponent(q)}&limit=1`)) as { data?: DeezerTrack[] };
     return data.data?.[0] ?? null;
+  }
+
+  /** Find the recording of a playlist entry: its `search` query, else strict title/artist, else free text. */
+  async function search(track: Pick<Track, 'title' | 'artist' | 'search'>): Promise<DeezerTrack | null> {
+    if (track.search) return query(track.search);
+    return (
+      (await query(`artist:"${track.artist}" track:"${track.title}"`)) ?? (await query(`${track.title} ${track.artist}`))
+    );
   }
 
   /** Return the track with a fresh previewUrl (and coverUrl if missing). */
   async function refreshTrack(track: Track): Promise<Track> {
-    const found = track.deezerId ? await getTrack(track.deezerId) : await search(track.title, track.artist);
+    const found = track.deezerId ? await getTrack(track.deezerId) : await search(track);
     if (!found?.preview) return track;
     return {
       ...track,

@@ -6,7 +6,7 @@ import fastifyStatic from '@fastify/static';
 import { Server } from 'socket.io';
 import { Game } from './game/Game.js';
 import { createDeezerClient } from './deezer.js';
-import { loadPlaylist } from './playlist.js';
+import { loadPlaylists } from './playlist.js';
 import { attachGame, type BlindTestServer } from './socket.js';
 
 const FRONTEND_DIST = fileURLToPath(new URL('../../frontend/dist', import.meta.url));
@@ -52,14 +52,14 @@ function lanAddresses(): string[] {
 }
 
 async function main() {
-  const tracks = await loadPlaylist(process.env.PLAYLIST_PATH);
+  const playlists = await loadPlaylists(process.env.PLAYLISTS_DIR);
   const deezer = createDeezerClient();
-  const maxRounds = process.env.ROUNDS ? Number(process.env.ROUNDS) : undefined;
-  const game = new Game({ tracks, maxRounds, prepareTrack: (track) => deezer.refreshTrack(track) });
+  const maxRounds = process.env.ROUNDS ? Number(process.env.ROUNDS) : 15;
+  const game = new Game({ playlists, maxRounds, prepareTrack: (track) => deezer.refreshTrack(track) });
   const { app } = await buildServer({ game });
   const port = Number(process.env.PORT ?? 3000);
   await app.listen({ port, host: process.env.HOST ?? '0.0.0.0' });
-  app.log.info(`Blind test ready: /host on the TV, /play on the phones (${tracks.length} tracks loaded)`);
+  app.log.info(`Blind test ready: /host on the TV, /play on the phones (${playlists.length} playlists loaded)`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

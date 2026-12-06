@@ -1,5 +1,5 @@
 import type { Server, Socket } from 'socket.io';
-import type { ClientToServerEvents, ServerToClientEvents } from '@blindtest/shared';
+import type { ClientToServerEvents, GameSettings, ServerToClientEvents } from '@blindtest/shared';
 import type { Game } from './game/Game.js';
 
 interface SocketData {
@@ -41,6 +41,10 @@ export function attachGame(io: BlindTestServer, game: Game): void {
       void socket.join(HOSTS);
       socket.emit('room:state', game.hostState());
     });
+    socket.on(
+      'host:configure',
+      hostOnly((settings: Partial<GameSettings>) => game.configure(settings ?? {})),
+    );
     socket.on('host:startGame', hostOnly(() => game.startGame()));
     socket.on('host:nextRound', hostOnly(() => game.nextRound()));
     socket.on('host:restartRound', hostOnly(() => game.restartRound()));

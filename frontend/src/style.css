@@ -215,3 +215,32 @@ h1, h2, h3 { margin: 0; }
   .host { padding: 1rem; }
   .lobby, .reveal { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------------- lobby settings */
+.settings { display: grid; gap: 1rem; margin-bottom: 2rem; }
+.playlist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.6rem; }
+.playlist {
+  font: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+.playlist.selected { border-color: var(--gold); background: rgba(242, 193, 78, 0.15); }
+.pl-name { font-weight: 700; font-size: 1.05rem; }
+.pl-count { font-size: 0.85rem; color: var(--muted); }
+.rounds { display: flex; align-items: center; gap: 0.8rem; color: var(--muted); }
+.rounds select {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text);
+}

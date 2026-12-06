@@ -10,6 +10,11 @@ export interface Track {
   coverUrl: string;
   /** Optional Deezer track id, used to refresh expiring preview URLs. */
   deezerId?: number;
+  /**
+   * Optional free-text Deezer query, when the displayed title/artist differ from
+   * the recording (e.g. "Friends - The Rembrandts" → "I'll Be There for You The Rembrandts").
+   */
+  search?: string;
 }
 
 export interface Choice {
@@ -64,6 +69,18 @@ export interface AudioStartPayload {
   roundIndex: number;
 }
 
+export interface PlaylistInfo {
+  id: string;
+  name: string;
+  trackCount: number;
+}
+
+export interface GameSettings {
+  playlistId: string;
+  /** Rounds per game; 0 = the whole playlist. */
+  rounds: number;
+}
+
 /** Snapshot of the room for the TV screen. Never contains the current track title while playing. */
 export interface HostState {
   role: 'host';
@@ -72,6 +89,8 @@ export interface HostState {
   totalRounds: number;
   /** A fresh preview URL is being fetched before the next round starts. */
   loading: boolean;
+  playlists: PlaylistInfo[];
+  settings: GameSettings;
   players: PlayerSummary[];
   /** Present while PLAYING_QCM, so a refreshed host can resume audio. */
   audio: (AudioStartPayload & { elapsedMs: number }) | null;
@@ -109,6 +128,7 @@ export interface ServerToClientEvents {
 
 export interface ClientToServerEvents {
   'host:join': () => void;
+  'host:configure': (settings: Partial<GameSettings>) => void;
   'host:startGame': () => void;
   'host:nextRound': () => void;
   'host:restartRound': () => void;

@@ -1,0 +1,398 @@
+{
+  "name": "📺 Génériques de séries",
+  "order": 80,
+  "tracks": [
+    {
+      "id": "friends-the-rembrandts",
+      "title": "Friends",
+      "artist": "The Rembrandts",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "I'll Be There for You The Rembrandts"
+    },
+    {
+      "id": "game-of-thrones-ramin-djawadi",
+      "title": "Game of Thrones",
+      "artist": "Ramin Djawadi",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Main Title Game of Thrones Ramin Djawadi"
+    },
+    {
+      "id": "stranger-things-kyle-dixon-michael-stein",
+      "title": "Stranger Things",
+      "artist": "Kyle Dixon & Michael Stein",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Stranger Things Kyle Dixon & Michael Stein"
+    },
+    {
+      "id": "westworld-ramin-djawadi",
+      "title": "Westworld",
+      "artist": "Ramin Djawadi",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Main Title Westworld Ramin Djawadi"
+    },
+    {
+      "id": "the-big-bang-theory-barenaked-ladies",
+      "title": "The Big Bang Theory",
+      "artist": "Barenaked Ladies",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Big Bang Theory Theme Barenaked Ladies"
+    },
+    {
+      "id": "le-prince-de-bel-air-will-smith",
+      "title": "Le Prince de Bel-Air",
+      "artist": "Will Smith",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "The Fresh Prince of Bel-Air Will Smith"
+    },
+    {
+      "id": "les-simpson-danny-elfman",
+      "title": "Les Simpson",
+      "artist": "Danny Elfman",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "The Simpsons Theme Danny Elfman"
+    },
+    {
+      "id": "dr-house-massive-attack",
+      "title": "Dr House",
+      "artist": "Massive Attack",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Teardrop Massive Attack"
+    },
+    {
+      "id": "grey-s-anatomy-psapp",
+      "title": "Grey's Anatomy",
+      "artist": "Psapp",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Cosy in the Rocket Psapp"
+    },
+    {
+      "id": "how-i-met-your-mother-the-solids",
+      "title": "How I Met Your Mother",
+      "artist": "The Solids",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Hey Beautiful The Solids"
+    },
+    {
+      "id": "desperate-housewives-danny-elfman",
+      "title": "Desperate Housewives",
+      "artist": "Danny Elfman",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Desperate Housewives Main Title Danny Elfman"
+    },
+    {
+      "id": "les-experts-the-who",
+      "title": "Les Experts",
+      "artist": "The Who",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Who Are You The Who"
+    },
+    {
+      "id": "scrubs-lazlo-bane",
+      "title": "Scrubs",
+      "artist": "Lazlo Bane",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Superman Lazlo Bane"
+    },
+    {
+      "id": "charmed-love-spit-love",
+      "title": "Charmed",
+      "artist": "Love Spit Love",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "How Soon Is Now Love Spit Love"
+    },
+    {
+      "id": "twin-peaks-angelo-badalamenti",
+      "title": "Twin Peaks",
+      "artist": "Angelo Badalamenti",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Twin Peaks Theme Angelo Badalamenti"
+    },
+    {
+      "id": "x-files-mark-snow",
+      "title": "X-Files",
+      "artist": "Mark Snow",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "The X-Files Theme Mark Snow"
+    },
+    {
+      "id": "dawson-paula-cole",
+      "title": "Dawson",
+      "artist": "Paula Cole",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "I Don't Want to Wait Paula Cole"
+    },
+    {
+      "id": "les-freres-scott-gavin-degraw",
+      "title": "Les Frères Scott",
+      "artist": "Gavin DeGraw",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "I Don't Want to Be Gavin DeGraw"
+    },
+    {
+      "id": "malcolm-they-might-be-giants",
+      "title": "Malcolm",
+      "artist": "They Might Be Giants",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Boss of Me They Might Be Giants"
+    },
+    {
+      "id": "mad-men-rjd2",
+      "title": "Mad Men",
+      "artist": "RJD2",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "A Beautiful Mine RJD2"
+    },
+    {
+      "id": "the-walking-dead-bear-mccreary",
+      "title": "The Walking Dead",
+      "artist": "Bear McCreary",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "The Walking Dead Main Title Bear McCreary"
+    },
+    {
+      "id": "la-casa-de-papel-cecilia-krull",
+      "title": "La Casa de papel",
+      "artist": "Cecilia Krull",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "My Life Is Going On Cecilia Krull"
+    },
+    {
+      "id": "narcos-rodrigo-amarante",
+      "title": "Narcos",
+      "artist": "Rodrigo Amarante",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Tuyo Rodrigo Amarante"
+    },
+    {
+      "id": "peaky-blinders-nick-cave-the-bad-seeds",
+      "title": "Peaky Blinders",
+      "artist": "Nick Cave & The Bad Seeds",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Red Right Hand Nick Cave & The Bad Seeds"
+    },
+    {
+      "id": "les-sopranos-alabama-3",
+      "title": "Les Sopranos",
+      "artist": "Alabama 3",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Woke Up This Morning Alabama 3"
+    },
+    {
+      "id": "true-detective-the-handsome-family",
+      "title": "True Detective",
+      "artist": "The Handsome Family",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Far from Any Road The Handsome Family"
+    },
+    {
+      "id": "vikings-fever-ray",
+      "title": "Vikings",
+      "artist": "Fever Ray",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "If I Had a Heart Fever Ray"
+    },
+    {
+      "id": "the-mandalorian-ludwig-goransson",
+      "title": "The Mandalorian",
+      "artist": "Ludwig Göransson",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "The Mandalorian Ludwig Göransson"
+    },
+    {
+      "id": "the-witcher-joey-batey",
+      "title": "The Witcher",
+      "artist": "Joey Batey",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Toss a Coin to Your Witcher Joey Batey"
+    },
+    {
+      "id": "the-last-of-us-gustavo-santaolalla",
+      "title": "The Last of Us",
+      "artist": "Gustavo Santaolalla",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "The Last of Us Gustavo Santaolalla"
+    },
+    {
+      "id": "succession-nicholas-britell",
+      "title": "Succession",
+      "artist": "Nicholas Britell",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Succession Main Title Theme Nicholas Britell"
+    },
+    {
+      "id": "squid-game-jung-jae-il",
+      "title": "Squid Game",
+      "artist": "Jung Jae-il",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Way Back Then Jung Jae-il"
+    },
+    {
+      "id": "sherlock-david-arnold",
+      "title": "Sherlock",
+      "artist": "David Arnold",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Sherlock Main Theme David Arnold"
+    },
+    {
+      "id": "dexter-rolfe-kent",
+      "title": "Dexter",
+      "artist": "Rolfe Kent",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Dexter Main Title Rolfe Kent"
+    },
+    {
+      "id": "breaking-bad-dave-porter",
+      "title": "Breaking Bad",
+      "artist": "Dave Porter",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Breaking Bad Main Title Theme Dave Porter"
+    },
+    {
+      "id": "alerte-a-malibu-jimmy-jamison",
+      "title": "Alerte à Malibu",
+      "artist": "Jimmy Jamison",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "I'm Always Here Jimmy Jamison"
+    },
+    {
+      "id": "macgyver-randy-edelman",
+      "title": "MacGyver",
+      "artist": "Randy Edelman",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "MacGyver Theme Randy Edelman"
+    },
+    {
+      "id": "k-2000-stu-phillips",
+      "title": "K 2000",
+      "artist": "Stu Phillips",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Knight Rider Theme Stu Phillips"
+    },
+    {
+      "id": "l-agence-tous-risques-mike-post",
+      "title": "L'Agence tous risques",
+      "artist": "Mike Post",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "The A-Team Theme Mike Post"
+    },
+    {
+      "id": "les-feux-de-l-amour-barry-de-vorzon",
+      "title": "Les Feux de l'amour",
+      "artist": "Barry De Vorzon",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Nadia's Theme Barry De Vorzon"
+    },
+    {
+      "id": "dallas-jerrold-immel",
+      "title": "Dallas",
+      "artist": "Jerrold Immel",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Dallas Theme Jerrold Immel"
+    },
+    {
+      "id": "mission-impossible-lalo-schifrin",
+      "title": "Mission impossible",
+      "artist": "Lalo Schifrin",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Mission: Impossible Theme Lalo Schifrin"
+    },
+    {
+      "id": "code-lyoko-noam-kaniel",
+      "title": "Code Lyoko",
+      "artist": "Noam Kaniel",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Un monde sans danger Noam Kaniel"
+    },
+    {
+      "id": "dragon-ball-z-bernard-minet",
+      "title": "Dragon Ball Z",
+      "artist": "Bernard Minet",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Dragon Ball Z Bernard Minet"
+    },
+    {
+      "id": "les-chevaliers-du-zodiaque-bernard-minet",
+      "title": "Les Chevaliers du Zodiaque",
+      "artist": "Bernard Minet",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Les Chevaliers du Zodiaque Bernard Minet"
+    },
+    {
+      "id": "capitaine-flam-jean-jacques-debout",
+      "title": "Capitaine Flam",
+      "artist": "Jean-Jacques Debout",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Capitaine Flam Jean-Jacques Debout"
+    },
+    {
+      "id": "goldorak-noam",
+      "title": "Goldorak",
+      "artist": "Noam",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Goldorak le grand Noam"
+    },
+    {
+      "id": "les-mysterieuses-cites-d-or-noam",
+      "title": "Les Mystérieuses Cités d'or",
+      "artist": "Noam",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Les Mystérieuses Cités d'or Noam"
+    },
+    {
+      "id": "albator-eric-charden",
+      "title": "Albator",
+      "artist": "Eric Charden",
+      "previewUrl": "",
+      "coverUrl": "",
+      "search": "Albator Eric Charden"
+    }
+  ]
+}

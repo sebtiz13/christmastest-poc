@@ -1,0 +1,706 @@
+{
+  "name": "💿 Années 90",
+  "order": 30,
+  "tracks": [
+    {
+      "id": "desenchantee-mylene-farmer",
+      "title": "Désenchantée",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "xxl-mylene-farmer",
+      "title": "XXL",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sans-logique-mylene-farmer",
+      "title": "Sans logique",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-instant-x-mylene-farmer",
+      "title": "L'Instant X",
+      "artist": "Mylène Farmer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "pour-que-tu-m-aimes-encore-celine-dion",
+      "title": "Pour que tu m'aimes encore",
+      "artist": "Céline Dion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "s-il-suffisait-d-aimer-celine-dion",
+      "title": "S'il suffisait d'aimer",
+      "artist": "Céline Dion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "my-heart-will-go-on-celine-dion",
+      "title": "My Heart Will Go On",
+      "artist": "Céline Dion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-sais-pas-celine-dion",
+      "title": "Je sais pas",
+      "artist": "Céline Dion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "on-ira-jean-jacques-goldman",
+      "title": "On ira",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "rouge-jean-jacques-goldman",
+      "title": "Rouge",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ne-en-17-a-leidenstadt-jean-jacques-goldman",
+      "title": "Né en 17 à Leidenstadt",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sache-que-je-jean-jacques-goldman",
+      "title": "Sache que je",
+      "artist": "Jean-Jacques Goldman",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "aicha-khaled",
+      "title": "Aïcha",
+      "artist": "Khaled",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "didi-khaled",
+      "title": "Didi",
+      "artist": "Khaled",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-tribu-de-dana-manau",
+      "title": "La Tribu de Dana",
+      "artist": "Manau",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ma-benz-supreme-ntm",
+      "title": "Ma Benz",
+      "artist": "Suprême NTM",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-fievre-supreme-ntm",
+      "title": "La Fièvre",
+      "artist": "Suprême NTM",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "belsunce-breakdown-bouga",
+      "title": "Belsunce Breakdown",
+      "artist": "Bouga",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-corrida-francis-cabrel",
+      "title": "La Corrida",
+      "artist": "Francis Cabrel",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "qui-a-le-droit-patrick-bruel",
+      "title": "Qui a le droit",
+      "artist": "Patrick Bruel",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "il-me-dit-que-je-suis-belle-patricia-kaas",
+      "title": "Il me dit que je suis belle",
+      "artist": "Patricia Kaas",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "elle-m-oublie-johnny-hallyday",
+      "title": "Elle m'oublie",
+      "artist": "Johnny Hallyday",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "vivre-pour-le-meilleur-johnny-hallyday",
+      "title": "Vivre pour le meilleur",
+      "artist": "Johnny Hallyday",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "savoir-aimer-florent-pagny",
+      "title": "Savoir aimer",
+      "artist": "Florent Pagny",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tu-m-oublieras-larusso",
+      "title": "Tu m'oublieras",
+      "artist": "Larusso",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tomber-la-chemise-zebda",
+      "title": "Tomber la chemise",
+      "artist": "Zebda",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "fais-moi-une-place-julien-clerc",
+      "title": "Fais-moi une place",
+      "artist": "Julien Clerc",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "belle-garou-daniel-lavoie-patrick-fiori",
+      "title": "Belle",
+      "artist": "Garou, Daniel Lavoie, Patrick Fiori",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-temps-des-cathedrales-bruno-pelletier",
+      "title": "Le Temps des cathédrales",
+      "artist": "Bruno Pelletier",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "vivre-noa",
+      "title": "Vivre",
+      "artist": "Noa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "barbie-girl-aqua",
+      "title": "Barbie Girl",
+      "artist": "Aqua",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "wannabe-spice-girls",
+      "title": "Wannabe",
+      "artist": "Spice Girls",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "baby-one-more-time-britney-spears",
+      "title": "...Baby One More Time",
+      "artist": "Britney Spears",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "macarena-los-del-rio",
+      "title": "Macarena",
+      "artist": "Los Del Rio",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mr-vain-culture-beat",
+      "title": "Mr. Vain",
+      "artist": "Culture Beat",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "what-is-love-haddaway",
+      "title": "What Is Love",
+      "artist": "Haddaway",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "rhythm-is-a-dancer-snap",
+      "title": "Rhythm Is a Dancer",
+      "artist": "Snap!",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "blue-da-ba-dee-eiffel-65",
+      "title": "Blue (Da Ba Dee)",
+      "artist": "Eiffel 65",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "coco-jamboo-mr-president",
+      "title": "Coco Jamboo",
+      "artist": "Mr. President",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "saturday-night-whigfield",
+      "title": "Saturday Night",
+      "artist": "Whigfield",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "gangsta-s-paradise-coolio",
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "wonderwall-oasis",
+      "title": "Wonderwall",
+      "artist": "Oasis",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "smells-like-teen-spirit-nirvana",
+      "title": "Smells Like Teen Spirit",
+      "artist": "Nirvana",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "zombie-the-cranberries",
+      "title": "Zombie",
+      "artist": "The Cranberries",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "losing-my-religion-r-e-m",
+      "title": "Losing My Religion",
+      "artist": "R.E.M.",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "nothing-compares-2-u-sinead-o-connor",
+      "title": "Nothing Compares 2 U",
+      "artist": "Sinéad O'Connor",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "i-will-always-love-you-whitney-houston",
+      "title": "I Will Always Love You",
+      "artist": "Whitney Houston",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ice-ice-baby-vanilla-ice",
+      "title": "Ice Ice Baby",
+      "artist": "Vanilla Ice",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "u-can-t-touch-this-mc-hammer",
+      "title": "U Can't Touch This",
+      "artist": "MC Hammer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "black-or-white-michael-jackson",
+      "title": "Black or White",
+      "artist": "Michael Jackson",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "vogue-madonna",
+      "title": "Vogue",
+      "artist": "Madonna",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "everybody-backstreet-s-back-backstreet-boys",
+      "title": "Everybody (Backstreet's Back)",
+      "artist": "Backstreet Boys",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "i-want-it-that-way-backstreet-boys",
+      "title": "I Want It That Way",
+      "artist": "Backstreet Boys",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mambo-no-5-lou-bega",
+      "title": "Mambo No. 5",
+      "artist": "Lou Bega",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "believe-cher",
+      "title": "Believe",
+      "artist": "Cher",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "music-sounds-better-with-you-stardust",
+      "title": "Music Sounds Better with You",
+      "artist": "Stardust",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "around-the-world-daft-punk",
+      "title": "Around the World",
+      "artist": "Daft Punk",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "da-funk-daft-punk",
+      "title": "Da Funk",
+      "artist": "Daft Punk",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sexy-boy-air",
+      "title": "Sexy Boy",
+      "artist": "Air",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "les-yeux-de-ma-mere-arno",
+      "title": "Les Yeux de ma mère",
+      "artist": "Arno",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "un-homme-heureux-william-sheller",
+      "title": "Un homme heureux",
+      "artist": "William Sheller",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "foule-sentimentale-alain-souchon",
+      "title": "Foule sentimentale",
+      "artist": "Alain Souchon",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "un-jour-en-france-noir-desir",
+      "title": "Un jour en France",
+      "artist": "Noir Désir",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tostaky-noir-desir",
+      "title": "Tostaky",
+      "artist": "Noir Désir",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-homme-presse-noir-desir",
+      "title": "L'Homme pressé",
+      "artist": "Noir Désir",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "dur-dur-d-etre-bebe-jordy",
+      "title": "Dur dur d'être bébé !",
+      "artist": "Jordy",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bouge-de-la-mc-solaar",
+      "title": "Bouge de là",
+      "artist": "MC Solaar",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "caroline-mc-solaar",
+      "title": "Caroline",
+      "artist": "MC Solaar",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "nouveau-western-mc-solaar",
+      "title": "Nouveau western",
+      "artist": "MC Solaar",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bye-bye-menelik",
+      "title": "Bye Bye",
+      "artist": "Ménélik",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tandem-vanessa-paradis",
+      "title": "Tandem",
+      "artist": "Vanessa Paradis",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "be-my-baby-vanessa-paradis",
+      "title": "Be My Baby",
+      "artist": "Vanessa Paradis",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-danse-le-mia-iam",
+      "title": "Je danse le mia",
+      "artist": "IAM",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "petit-frere-iam",
+      "title": "Petit frère",
+      "artist": "IAM",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "respect-alliance-ethnik",
+      "title": "Respect",
+      "artist": "Alliance Ethnik",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "nirvana-doc-gyneco",
+      "title": "Nirvana",
+      "artist": "Doc Gynéco",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "il-y-a-trop-de-gens-qui-t-aiment-helene-segara",
+      "title": "Il y a trop de gens qui t'aiment",
+      "artist": "Hélène Ségara",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-ballade-nord-irlandaise-renaud",
+      "title": "La Ballade nord-irlandaise",
+      "artist": "Renaud",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "lucie-pascal-obispo",
+      "title": "Lucie",
+      "artist": "Pascal Obispo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "juste-quelqu-un-de-bien-enzo-enzo",
+      "title": "Juste quelqu'un de bien",
+      "artist": "Enzo Enzo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "j-veux-du-soleil-au-p-tit-bonheur",
+      "title": "J'veux du soleil",
+      "artist": "Au p'tit bonheur",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sweet-lullaby-deep-forest",
+      "title": "Sweet Lullaby",
+      "artist": "Deep Forest",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ameno-era",
+      "title": "Ameno",
+      "artist": "Era",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sweat-a-la-la-la-la-long-inner-circle",
+      "title": "Sweat (A La La La La Long)",
+      "artist": "Inner Circle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "informer-snow",
+      "title": "Informer",
+      "artist": "Snow",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "boom-boom-boom-the-outhere-brothers",
+      "title": "Boom Boom Boom",
+      "artist": "The Outhere Brothers",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "freed-from-desire-gala",
+      "title": "Freed from Desire",
+      "artist": "Gala",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "children-robert-miles",
+      "title": "Children",
+      "artist": "Robert Miles",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "the-rhythm-of-the-night-corona",
+      "title": "The Rhythm of the Night",
+      "artist": "Corona",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "i-like-to-move-it-reel-2-real",
+      "title": "I Like to Move It",
+      "artist": "Reel 2 Real",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "cotton-eye-joe-rednex",
+      "title": "Cotton Eye Joe",
+      "artist": "Rednex",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tic-tic-tac-carrapicho",
+      "title": "Tic Tic Tac",
+      "artist": "Carrapicho",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "gonna-make-you-sweat-everybody-dance-now-c-c-music-factory",
+      "title": "Gonna Make You Sweat (Everybody Dance Now)",
+      "artist": "C+C Music Factory",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "zen-zazie",
+      "title": "Zen",
+      "artist": "Zazie",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-te-survivrai-jean-pierre-francois",
+      "title": "Je te survivrai",
+      "artist": "Jean-Pierre François",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "chacun-sa-route-tonton-david",
+      "title": "Chacun sa route",
+      "artist": "Tonton David",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "partir-un-jour-2be3",
+      "title": "Partir un jour",
+      "artist": "2Be3",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "no-limit-2-unlimited",
+      "title": "No Limit",
+      "artist": "2 Unlimited",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "be-my-lover-la-bouche",
+      "title": "Be My Lover",
+      "artist": "La Bouche",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "show-me-love-robin-s",
+      "title": "Show Me Love",
+      "artist": "Robin S",
+      "previewUrl": "",
+      "coverUrl": ""
+    }
+  ]
+}

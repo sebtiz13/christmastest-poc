@@ -7,6 +7,8 @@ import {
   formatChoiceLabel,
   type Choice,
   type GamePhase,
+  type GameSettings,
+  type PlaylistInfo,
   type HostState,
   type LeaderboardEntry,
   type PlayerRoundStatus,
@@ -26,13 +28,22 @@ export interface GameNotifier {
   reveal(payload: RevealPayload): void;
 }
 
-export interface GameOptions {
+export interface Playlist {
+  id: string;
+  name: string;
   tracks: Track[];
+}
+
+export interface GameOptions {
+  /** Available playlists; the host picks one in the lobby. */
+  playlists?: Playlist[];
+  /** Shortcut for a single playlist (tests). */
+  tracks?: Track[];
   notifier?: Partial<GameNotifier>;
   random?: () => number;
   roundTimeoutMs?: number;
   reconnectGraceMs?: number;
-  /** Limit the number of rounds per game (defaults to the whole playlist). */
+  /** Default number of rounds per game (capped by the playlist size). */
   maxRounds?: number;
   /**
    * Called right before a round starts, to fetch a fresh preview URL
@@ -78,11 +89,13 @@ export class Game {
   scores: Record<number, Record<string, number>> = {};
 
   private readonly players = new Map<string, Player>();
-  private readonly tracks: Track[];
+  private readonly playlists: Playlist[];
+  private playlistId: string;
+  /** Rounds per game chosen by the host (0 = whole playlist). */
+  private roundsSetting: number;
   private readonly random: () => number;
   private readonly roundTimeoutMs: number;
   private readonly reconnectGraceMs: number;
-  private readonly maxRounds: number;
   private readonly prepareTrack: GameOptions['prepareTrack'];
   /** Increases on every transition so a late track preparation is ignored. */
   private transitionSeq = 0;
@@ -92,11 +105,12 @@ export class Game {
   private lastReveal: RevealPayload | null = null;
 
   constructor(options: GameOptions) {
-    this.tracks = options.tracks;
+    this.playlists = options.playlists ?? [{ id: 'default', name: 'Playlist', tracks: options.tracks ?? [] }];
+    this.playlistId = this.playlists[0]?.id ?? '';
+    this.roundsSetting = options.maxRounds ?? 0;
     this.random = options.random ?? Math.random;
     this.roundTimeoutMs = options.roundTimeoutMs ?? ROUND_SAFETY_TIMEOUT_MS;
     this.reconnectGraceMs = options.reconnectGraceMs ?? RECONNECT_GRACE_MS;
-    this.maxRounds = options.maxRounds ?? Number.POSITIVE_INFINITY;
     this.prepareTrack = options.prepareTrack;
     this.notifier = withDefaults(options.notifier);
   }
@@ -107,6 +121,35 @@ export class Game {
 
   get totalRounds(): number {
     return this.rounds.length;
+  }
+
+  /** Tracks of the selected playlist. */
+  get tracks(): Track[] {
+    return this.playlists.find((p) => p.id === this.playlistId)?.tracks ?? [];
+  }
+
+  get settings(): GameSettings {
+    return { playlistId: this.playlistId, rounds: this.roundsSetting };
+  }
+
+  /** Host picks the playlist and the number of rounds (lobby only). */
+  configure(settings: Partial<GameSettings>): boolean {
+    if (this.phase !== 'LOBBY' || this.preparing) return false;
+    if (settings.playlistId !== undefined) {
+      if (!this.playlists.some((p) => p.id === settings.playlistId)) return false;
+      this.playlistId = settings.playlistId;
+    }
+    if (settings.rounds !== undefined) {
+      const rounds = Math.floor(Number(settings.rounds));
+      if (!Number.isFinite(rounds) || rounds < 0) return false;
+      this.roundsSetting = rounds;
+    }
+    this.notifier.stateChanged();
+    return true;
+  }
+
+  playlistInfos(): PlaylistInfo[] {
+    return this.playlists.map((p) => ({ id: p.id, name: p.name, trackCount: p.tracks.length }));
   }
 
   get currentTrack(): Track | null {
@@ -190,7 +233,8 @@ export class Game {
     this.lastReveal = null;
     const playable = this.tracks.filter((t) => t.previewUrl || t.deezerId);
     const pool = playable.length > 0 ? playable : this.tracks;
-    this.rounds = shuffle(pool, this.random).slice(0, Math.min(pool.length, this.maxRounds));
+    const count = this.roundsSetting > 0 ? Math.min(pool.length, this.roundsSetting) : pool.length;
+    this.rounds = shuffle(pool, this.random).slice(0, count);
     this.beginRound(0);
     return true;
   }
@@ -454,6 +498,8 @@ export class Game {
       roundIndex: this.roundIndex,
       totalRounds: this.rounds.length,
       loading: this.preparing,
+      playlists: this.playlistInfos(),
+      settings: this.settings,
       players: [...this.players.values()].map((p) => this.summary(p)),
       audio:
         this.phase === 'PLAYING_QCM' && round

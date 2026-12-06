@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, toRef, watch } from 'vue';
 import QRCode from 'qrcode';
-import type { HostState, PlayerRoundStatus } from '@blindtest/shared';
+import type { GameSettings, HostState, PlayerRoundStatus } from '@blindtest/shared';
 import { createSocket } from '../socket';
 import { useCountdown } from '../composables/useCountdown';
 import Leaderboard from '../components/Leaderboard.vue';
@@ -126,6 +126,15 @@ function startGame() {
 }
 
 const nextRound = () => socket.emit('host:nextRound');
+const configure = (settings: Partial<GameSettings>) => socket.emit('host:configure', settings);
+const roundOptions = computed(() => {
+  const base = [5, 10, 15, 20, 30, 50, 0];
+  const current = state.value?.settings.rounds;
+  return current !== undefined && !base.includes(current) ? [...base, current].sort((a, b) => (a || 1e9) - (b || 1e9)) : base;
+});
+const playlistName = computed(
+  () => state.value?.playlists.find((p) => p.id === state.value?.settings.playlistId)?.name ?? '',
+);
 const newGame = () => socket.emit('host:newGame');
 function resumeAudio() {
   adminOpen.value = false;
@@ -189,7 +198,7 @@ onBeforeUnmount(() => {
     <header class="host-header">
       <h1>🎄 Blind Test</h1>
       <div v-if="state && phase !== 'LOBBY'" class="round-indicator">
-        Manche {{ Math.max(1, state.roundIndex + 1) }} / {{ state.totalRounds }}
+        {{ playlistName }} · Manche {{ Math.max(1, state.roundIndex + 1) }} / {{ state.totalRounds }}
       </div>
       <button class="admin-toggle" title="Admin" @click="adminOpen = !adminOpen">⚙</button>
     </header>
@@ -218,6 +227,26 @@ onBeforeUnmount(() => {
         <ul class="player-chips">
           <li v-for="p in state?.players ?? []" :key="p.id" :class="{ offline: !p.connected }">{{ p.name }}</li>
         </ul>
+        <div v-if="state" class="settings">
+          <div class="playlist-grid">
+            <button
+              v-for="pl in state.playlists"
+              :key="pl.id"
+              class="playlist"
+              :class="{ selected: pl.id === state.settings.playlistId }"
+              @click="configure({ playlistId: pl.id })"
+            >
+              <span class="pl-name">{{ pl.name }}</span>
+              <span class="pl-count">{{ pl.trackCount }} titres</span>
+            </button>
+          </div>
+          <label class="rounds">
+            Manches
+            <select :value="state.settings.rounds" @change="configure({ rounds: Number(($event.target as HTMLSelectElement).value) })">
+              <option v-for="n in roundOptions" :key="n" :value="n">{{ n === 0 ? 'Toute la playlist' : n }}</option>
+            </select>
+          </label>
+        </div>
         <button class="btn big" :disabled="state?.loading" @click="startGame">
           {{ state?.loading ? 'Chargement…' : '🎬 Lancer la partie' }}
         </button>

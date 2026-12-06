@@ -1,0 +1,706 @@
+{
+  "name": "🎧 Années 2010",
+  "order": 50,
+  "tracks": [
+    {
+      "id": "papaoutai-stromae",
+      "title": "Papaoutai",
+      "artist": "Stromae",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "formidable-stromae",
+      "title": "Formidable",
+      "artist": "Stromae",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tous-les-memes-stromae",
+      "title": "Tous les mêmes",
+      "artist": "Stromae",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ta-fete-stromae",
+      "title": "Ta fête",
+      "artist": "Stromae",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-veux-zaz",
+      "title": "Je veux",
+      "artist": "Zaz",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "on-ira-zaz",
+      "title": "On ira",
+      "artist": "Zaz",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "derniere-danse-indila",
+      "title": "Dernière danse",
+      "artist": "Indila",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tourner-dans-le-vide-indila",
+      "title": "Tourner dans le vide",
+      "artist": "Indila",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "love-story-indila",
+      "title": "Love Story",
+      "artist": "Indila",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "elle-m-a-aime-kendji-girac",
+      "title": "Elle m'a aimé",
+      "artist": "Kendji Girac",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "andalouse-kendji-girac",
+      "title": "Andalouse",
+      "artist": "Kendji Girac",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "color-gitano-kendji-girac",
+      "title": "Color Gitano",
+      "artist": "Kendji Girac",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "il-est-ou-le-bonheur-christophe-mae",
+      "title": "Il est où le bonheur",
+      "artist": "Christophe Maé",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "pas-la-vianney",
+      "title": "Pas là",
+      "artist": "Vianney",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-m-en-vais-vianney",
+      "title": "Je m'en vais",
+      "artist": "Vianney",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "moi-aussi-vianney",
+      "title": "Moi aussi",
+      "artist": "Vianney",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-te-pardonne-maitre-gims",
+      "title": "Je te pardonne",
+      "artist": "Maître Gims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bella-maitre-gims",
+      "title": "Bella",
+      "artist": "Maître Gims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sapes-comme-jamais-maitre-gims",
+      "title": "Sapés comme jamais",
+      "artist": "Maître Gims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "est-ce-que-tu-m-aimes-maitre-gims",
+      "title": "Est-ce que tu m'aimes ?",
+      "artist": "Maître Gims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "desole-sexion-d-assaut",
+      "title": "Désolé",
+      "artist": "Sexion d'Assaut",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ma-direction-sexion-d-assaut",
+      "title": "Ma direction",
+      "artist": "Sexion d'Assaut",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "avant-toi-vitaa",
+      "title": "Avant toi",
+      "artist": "Vitaa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "paradis-orelsan",
+      "title": "Paradis",
+      "artist": "Orelsan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "basique-orelsan",
+      "title": "Basique",
+      "artist": "Orelsan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-pluie-orelsan",
+      "title": "La Pluie",
+      "artist": "Orelsan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tout-va-bien-orelsan",
+      "title": "Tout va bien",
+      "artist": "Orelsan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "djadja-aya-nakamura",
+      "title": "Djadja",
+      "artist": "Aya Nakamura",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "pookie-aya-nakamura",
+      "title": "Pookie",
+      "artist": "Aya Nakamura",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "jaloux-dadju",
+      "title": "Jaloux",
+      "artist": "Dadju",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "reine-dadju",
+      "title": "Reine",
+      "artist": "Dadju",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-sens-de-la-vie-tal",
+      "title": "Le Sens de la vie",
+      "artist": "Tal",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sur-ma-route-black-m",
+      "title": "Sur ma route",
+      "artist": "Black M",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-bois-et-puis-je-danse-brigitte",
+      "title": "Je bois et puis je danse",
+      "artist": "Brigitte",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-lac-julien-dore",
+      "title": "Le Lac",
+      "artist": "Julien Doré",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "paris-seychelles-julien-dore",
+      "title": "Paris-Seychelles",
+      "artist": "Julien Doré",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "coco-caline-julien-dore",
+      "title": "Coco Câline",
+      "artist": "Julien Doré",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "un-jour-au-mauvais-endroit-calogero",
+      "title": "Un jour au mauvais endroit",
+      "artist": "Calogero",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "les-feux-d-artifice-calogero",
+      "title": "Les Feux d'artifice",
+      "artist": "Calogero",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "petite-emilie-keen-v",
+      "title": "Petite Émilie",
+      "artist": "Keen'V",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "j-aimerais-trop-keen-v",
+      "title": "J'aimerais trop",
+      "artist": "Keen'V",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "christine-christine-and-the-queens",
+      "title": "Christine",
+      "artist": "Christine and the Queens",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "saint-claude-christine-and-the-queens",
+      "title": "Saint Claude",
+      "artist": "Christine and the Queens",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "toutes-les-machines-ont-un-cur-maelle",
+      "title": "Toutes les machines ont un cœur",
+      "artist": "Maëlle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "dommage-bigflo-oli",
+      "title": "Dommage",
+      "artist": "Bigflo & Oli",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "encore-un-soir-celine-dion",
+      "title": "Encore un soir",
+      "artist": "Céline Dion",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "on-ecrit-sur-les-murs-kids-united",
+      "title": "On écrit sur les murs",
+      "artist": "Kids United",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ca-ira-joyce-jonathan",
+      "title": "Ça ira",
+      "artist": "Joyce Jonathan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-seine-vanessa-paradis",
+      "title": "La Seine",
+      "artist": "Vanessa Paradis",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "happy-pharrell-williams",
+      "title": "Happy",
+      "artist": "Pharrell Williams",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "get-lucky-daft-punk",
+      "title": "Get Lucky",
+      "artist": "Daft Punk",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "uptown-funk-mark-ronson",
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "shape-of-you-ed-sheeran",
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "perfect-ed-sheeran",
+      "title": "Perfect",
+      "artist": "Ed Sheeran",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "despacito-luis-fonsi",
+      "title": "Despacito",
+      "artist": "Luis Fonsi",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "rolling-in-the-deep-adele",
+      "title": "Rolling in the Deep",
+      "artist": "Adele",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "someone-like-you-adele",
+      "title": "Someone Like You",
+      "artist": "Adele",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "hello-adele",
+      "title": "Hello",
+      "artist": "Adele",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "gangnam-style-psy",
+      "title": "Gangnam Style",
+      "artist": "PSY",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "call-me-maybe-carly-rae-jepsen",
+      "title": "Call Me Maybe",
+      "artist": "Carly Rae Jepsen",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "somebody-that-i-used-to-know-gotye",
+      "title": "Somebody That I Used to Know",
+      "artist": "Gotye",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "wake-me-up-avicii",
+      "title": "Wake Me Up",
+      "artist": "Avicii",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "levels-avicii",
+      "title": "Levels",
+      "artist": "Avicii",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "titanium-david-guetta",
+      "title": "Titanium",
+      "artist": "David Guetta",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "lean-on-major-lazer",
+      "title": "Lean On",
+      "artist": "Major Lazer",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "prayer-in-c-lilly-wood-and-the-prick",
+      "title": "Prayer in C",
+      "artist": "Lilly Wood and the Prick",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "waves-mr-probz",
+      "title": "Waves",
+      "artist": "Mr Probz",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "cheerleader-omi",
+      "title": "Cheerleader",
+      "artist": "OMI",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "faded-alan-walker",
+      "title": "Faded",
+      "artist": "Alan Walker",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "shut-up-and-dance-walk-the-moon",
+      "title": "Shut Up and Dance",
+      "artist": "Walk the Moon",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "thinking-out-loud-ed-sheeran",
+      "title": "Thinking Out Loud",
+      "artist": "Ed Sheeran",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "moves-like-jagger-maroon-5",
+      "title": "Moves Like Jagger",
+      "artist": "Maroon 5",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "party-rock-anthem-lmfao",
+      "title": "Party Rock Anthem",
+      "artist": "LMFAO",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "rather-be-clean-bandit",
+      "title": "Rather Be",
+      "artist": "Clean Bandit",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "blinding-lights-the-weeknd",
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "shallow-lady-gaga",
+      "title": "Shallow",
+      "artist": "Lady Gaga",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "old-town-road-lil-nas-x",
+      "title": "Old Town Road",
+      "artist": "Lil Nas X",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bad-guy-billie-eilish",
+      "title": "Bad Guy",
+      "artist": "Billie Eilish",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tout-oublier-angele",
+      "title": "Tout oublier",
+      "artist": "Angèle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-thune-angele",
+      "title": "La Thune",
+      "artist": "Angèle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "balance-ton-quoi-angele",
+      "title": "Balance ton quoi",
+      "artist": "Angèle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-vole-louane",
+      "title": "Je vole",
+      "artist": "Louane",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "avenir-louane",
+      "title": "Avenir",
+      "artist": "Louane",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "jour-1-louane",
+      "title": "Jour 1",
+      "artist": "Louane",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ego-willy-william",
+      "title": "Ego",
+      "artist": "Willy William",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mi-gente-j-balvin",
+      "title": "Mi Gente",
+      "artist": "J Balvin",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bim-bam-toi-carla",
+      "title": "Bim Bam toi",
+      "artist": "Carla",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "elle-me-dit-mika",
+      "title": "Elle me dit",
+      "artist": "Mika",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "chocolat-lartiste",
+      "title": "Chocolat",
+      "artist": "Lartiste",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "macarena-damso",
+      "title": "Macarena",
+      "artist": "Damso",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "dkr-booba",
+      "title": "DKR",
+      "artist": "Booba",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mwaka-moon-kalash",
+      "title": "Mwaka Moon",
+      "artist": "Kalash",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-meme-maitre-gims",
+      "title": "La Même",
+      "artist": "Maître Gims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "j-ai-cherche-amir",
+      "title": "J'ai cherché",
+      "artist": "Amir",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "on-dirait-amir",
+      "title": "On dirait",
+      "artist": "Amir",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "roar-katy-perry",
+      "title": "Roar",
+      "artist": "Katy Perry",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "firework-katy-perry",
+      "title": "Firework",
+      "artist": "Katy Perry",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "diamonds-rihanna",
+      "title": "Diamonds",
+      "artist": "Rihanna",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "counting-stars-onerepublic",
+      "title": "Counting Stars",
+      "artist": "OneRepublic",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "all-of-me-john-legend",
+      "title": "All of Me",
+      "artist": "John Legend",
+      "previewUrl": "",
+      "coverUrl": ""
+    }
+  ]
+}

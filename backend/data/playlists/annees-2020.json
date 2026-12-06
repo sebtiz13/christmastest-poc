@@ -1,0 +1,706 @@
+{
+  "name": "📱 Années 2020",
+  "order": 60,
+  "tracks": [
+    {
+      "id": "bande-organisee-jul",
+      "title": "Bande organisée",
+      "artist": "Jul",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tout-l-univers-gjon-s-tears",
+      "title": "Tout l'univers",
+      "artist": "Gjon's Tears",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "voila-barbara-pravi",
+      "title": "Voilà",
+      "artist": "Barbara Pravi",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tout-va-bien-alonzo",
+      "title": "Tout va bien",
+      "artist": "Alonzo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "djomb-naza",
+      "title": "Djomb",
+      "artist": "Naza",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "jolie-nana-aya-nakamura",
+      "title": "Jolie nana",
+      "artist": "Aya Nakamura",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "doudou-aya-nakamura",
+      "title": "Doudou",
+      "artist": "Aya Nakamura",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "degaine-aya-nakamura",
+      "title": "Dégaine",
+      "artist": "Aya Nakamura",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "nous-julien-dore",
+      "title": "Nous",
+      "artist": "Julien Doré",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-kiffance-naps",
+      "title": "La Kiffance",
+      "artist": "Naps",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ca-va-ca-vient-vitaa",
+      "title": "Ça va ça vient",
+      "artist": "Vitaa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mon-amour-slimane",
+      "title": "Mon amour",
+      "artist": "Slimane",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-enfer-stromae",
+      "title": "L'Enfer",
+      "artist": "Stromae",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "sante-stromae",
+      "title": "Santé",
+      "artist": "Stromae",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "fade-up-zola",
+      "title": "Fade Up",
+      "artist": "Zola",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bolide-allemand-sdm",
+      "title": "Bolide allemand",
+      "artist": "SDM",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "dernier-metro-gims",
+      "title": "Dernier métro",
+      "artist": "Gims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ciel-gims",
+      "title": "Ciel",
+      "artist": "Gims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "spider-gims",
+      "title": "Spider",
+      "artist": "Gims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "hola-senorita-gims",
+      "title": "Hola Señorita",
+      "artist": "Gims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bruxelles-je-t-aime-angele",
+      "title": "Bruxelles je t'aime",
+      "artist": "Angèle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "demons-angele",
+      "title": "Démons",
+      "artist": "Angèle",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "un-jour-je-marierai-un-ange-pierre-de-maere",
+      "title": "Un jour je marierai un ange",
+      "artist": "Pierre de Maere",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "anissa-wejdene",
+      "title": "Anissa",
+      "artist": "Wejdene",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "et-bam-mentissa",
+      "title": "Et bam",
+      "artist": "Mentissa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "petit-genie-jungeli",
+      "title": "Petit génie",
+      "artist": "Jungeli",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "alors-alors-imen-es",
+      "title": "Alors alors",
+      "artist": "Imen Es",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "4-kampe-joe-dwet-file",
+      "title": "4 Kampé",
+      "artist": "Joé Dwèt Filé",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mechant-tiakola",
+      "title": "Méchant",
+      "artist": "Tiakola",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "n-y-pense-plus-tayc",
+      "title": "N'y pense plus",
+      "artist": "Tayc",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-temps-tayc",
+      "title": "Le Temps",
+      "artist": "Tayc",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "le-diable-ne-s-habille-plus-en-prada-soprano",
+      "title": "Le Diable ne s'habille plus en Prada",
+      "artist": "Soprano",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "jefe-ninho",
+      "title": "Jefe",
+      "artist": "Ninho",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "die-gazo",
+      "title": "Die",
+      "artist": "Gazo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "n-attendons-pas-vianney",
+      "title": "N'attendons pas",
+      "artist": "Vianney",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "blinding-lights-the-weeknd",
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "save-your-tears-the-weeknd",
+      "title": "Save Your Tears",
+      "artist": "The Weeknd",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "levitating-dua-lipa",
+      "title": "Levitating",
+      "artist": "Dua Lipa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "dance-the-night-dua-lipa",
+      "title": "Dance the Night",
+      "artist": "Dua Lipa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "flowers-miley-cyrus",
+      "title": "Flowers",
+      "artist": "Miley Cyrus",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "as-it-was-harry-styles",
+      "title": "As It Was",
+      "artist": "Harry Styles",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "stay-the-kid-laroi",
+      "title": "Stay",
+      "artist": "The Kid LAROI",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "bad-habits-ed-sheeran",
+      "title": "Bad Habits",
+      "artist": "Ed Sheeran",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "shivers-ed-sheeran",
+      "title": "Shivers",
+      "artist": "Ed Sheeran",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "heat-waves-glass-animals",
+      "title": "Heat Waves",
+      "artist": "Glass Animals",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "drivers-license-olivia-rodrigo",
+      "title": "drivers license",
+      "artist": "Olivia Rodrigo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "dance-monkey-tones-and-i",
+      "title": "Dance Monkey",
+      "artist": "Tones and I",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "jerusalema-master-kg",
+      "title": "Jerusalema",
+      "artist": "Master KG",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "calm-down-rema",
+      "title": "Calm Down",
+      "artist": "Rema",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "titi-me-pregunto-bad-bunny",
+      "title": "Tití Me Preguntó",
+      "artist": "Bad Bunny",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "espresso-sabrina-carpenter",
+      "title": "Espresso",
+      "artist": "Sabrina Carpenter",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "birds-of-a-feather-billie-eilish",
+      "title": "Birds of a Feather",
+      "artist": "Billie Eilish",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "apt-rose",
+      "title": "APT.",
+      "artist": "ROSÉ",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "die-with-a-smile-lady-gaga",
+      "title": "Die With A Smile",
+      "artist": "Lady Gaga",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "houdini-dua-lipa",
+      "title": "Houdini",
+      "artist": "Dua Lipa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "lovin-on-me-jack-harlow",
+      "title": "Lovin On Me",
+      "artist": "Jack Harlow",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "peaches-justin-bieber",
+      "title": "Peaches",
+      "artist": "Justin Bieber",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "montero-call-me-by-your-name-lil-nas-x",
+      "title": "Montero (Call Me by Your Name)",
+      "artist": "Lil Nas X",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "unholy-sam-smith",
+      "title": "Unholy",
+      "artist": "Sam Smith",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "paint-the-town-red-doja-cat",
+      "title": "Paint the Town Red",
+      "artist": "Doja Cat",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "ma-meilleure-ennemie-stromae",
+      "title": "Ma meilleure ennemie",
+      "artist": "Stromae",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "fils-de-joie-stromae",
+      "title": "Fils de joie",
+      "artist": "Stromae",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-symphonie-des-eclairs-zaho-de-sagazan",
+      "title": "La Symphonie des éclairs",
+      "artist": "Zaho de Sagazan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "je-te-le-donne-vitaa",
+      "title": "Je te le donne",
+      "artist": "Vitaa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "coco-wejdene",
+      "title": "Coco",
+      "artist": "Wejdene",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "suavemente-soolking",
+      "title": "Suavemente",
+      "artist": "Soolking",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "becane-yame",
+      "title": "Bécane",
+      "artist": "Yamê",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "l-odeur-de-l-essence-orelsan",
+      "title": "L'Odeur de l'essence",
+      "artist": "Orelsan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "jour-meilleur-orelsan",
+      "title": "Jour meilleur",
+      "artist": "Orelsan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "respire-encore-clara-luciani",
+      "title": "Respire encore",
+      "artist": "Clara Luciani",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "popcorn-sale-santa",
+      "title": "Popcorn salé",
+      "artist": "Santa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "maman-louane",
+      "title": "Maman",
+      "artist": "Louane",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "evidemment-la-zarra",
+      "title": "Évidemment",
+      "artist": "La Zarra",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "abracadabra-lady-gaga",
+      "title": "Abracadabra",
+      "artist": "Lady Gaga",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "watermelon-sugar-harry-styles",
+      "title": "Watermelon Sugar",
+      "artist": "Harry Styles",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "don-t-start-now-dua-lipa",
+      "title": "Don't Start Now",
+      "artist": "Dua Lipa",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "rain-on-me-lady-gaga",
+      "title": "Rain On Me",
+      "artist": "Lady Gaga",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "mood-24kgoldn",
+      "title": "Mood",
+      "artist": "24kGoldn",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "easy-on-me-adele",
+      "title": "Easy On Me",
+      "artist": "Adele",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "good-4-u-olivia-rodrigo",
+      "title": "good 4 u",
+      "artist": "Olivia Rodrigo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "cold-heart-elton-john",
+      "title": "Cold Heart",
+      "artist": "Elton John",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "abcdefu-gayle",
+      "title": "abcdefu",
+      "artist": "GAYLE",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "shakira-bzrp-music-sessions-vol-53-bizarrap",
+      "title": "Shakira: Bzrp Music Sessions, Vol. 53",
+      "artist": "Bizarrap",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "quevedo-bzrp-music-sessions-vol-52-bizarrap",
+      "title": "Quevedo: Bzrp Music Sessions, Vol. 52",
+      "artist": "Bizarrap",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "anti-hero-taylor-swift",
+      "title": "Anti-Hero",
+      "artist": "Taylor Swift",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "cruel-summer-taylor-swift",
+      "title": "Cruel Summer",
+      "artist": "Taylor Swift",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "kill-bill-sza",
+      "title": "Kill Bill",
+      "artist": "SZA",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "vampire-olivia-rodrigo",
+      "title": "vampire",
+      "artist": "Olivia Rodrigo",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "padam-padam-kylie-minogue",
+      "title": "Padam Padam",
+      "artist": "Kylie Minogue",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "beautiful-things-benson-boone",
+      "title": "Beautiful Things",
+      "artist": "Benson Boone",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "lose-control-teddy-swims",
+      "title": "Lose Control",
+      "artist": "Teddy Swims",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "a-bar-song-tipsy-shaboozey",
+      "title": "A Bar Song (Tipsy)",
+      "artist": "Shaboozey",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "too-sweet-hozier",
+      "title": "Too Sweet",
+      "artist": "Hozier",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "please-please-please-sabrina-carpenter",
+      "title": "Please Please Please",
+      "artist": "Sabrina Carpenter",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "good-luck-babe-chappell-roan",
+      "title": "Good Luck, Babe!",
+      "artist": "Chappell Roan",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "tattoo-loreen",
+      "title": "Tattoo",
+      "artist": "Loreen",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "zitti-e-buoni-maneskin",
+      "title": "Zitti e buoni",
+      "artist": "Måneskin",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "beggin-maneskin",
+      "title": "Beggin'",
+      "artist": "Måneskin",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "head-heart-joel-corry",
+      "title": "Head & Heart",
+      "artist": "Joel Corry",
+      "previewUrl": "",
+      "coverUrl": ""
+    },
+    {
+      "id": "la-bachata-manuel-turizo",
+      "title": "La Bachata",
+      "artist": "Manuel Turizo",
+      "previewUrl": "",
+      "coverUrl": ""
+    }
+  ]
+}

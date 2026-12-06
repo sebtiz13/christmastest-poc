@@ -21,22 +21,40 @@ Production, un seul port :
 npm run build && npm start   # http://<ip>:3000/host
 ```
 
-Variables : `PORT` (3000), `HOST` (0.0.0.0), `ROUNDS` (limite de manches, défaut = toute la playlist),
-`PLAYLIST_PATH` (autre fichier JSON), `LOG_LEVEL`.
+Variables : `PORT` (3000), `HOST` (0.0.0.0), `ROUNDS` (nombre de manches par défaut, 15),
+`PLAYLISTS_DIR` (autre dossier de playlists), `LOG_LEVEL`.
 
-## Playlist et audio
+## Playlists et audio
 
-`backend/data/playlist.json` : 15 à 20 titres `{ id, title, artist, previewUrl, coverUrl, deezerId? }`.
+Chaque fichier de `backend/data/playlists/` est une playlist, choisie sur `/host` dans le lobby avec
+le nombre de manches :
+
+| Fichier | Playlist | Titres |
+| --- | --- | --- |
+| `noel.json` | 🎄 Noël | 20 |
+| `annees-80.json` … `annees-2020.json` | Gros tubes en France par décennie (FR + international) | 100 chacune |
+| `disney.json` | 🏰 Disney (VF) : « Chanson - Film » | 42 |
+| `series.json` | 📺 Génériques : « Série - Interprète » | 49 |
+
+Format : `{ "name", "order", "tracks": [{ id, title, artist, previewUrl, coverUrl, deezerId?, search? }] }`.
+`title` et `artist` forment le libellé affiché (« Title - Artist ») ; `search` est une requête Deezer libre
+quand le libellé n'est pas le titre de l'enregistrement (génériques). Pour ajouter une playlist, dépose
+un nouveau fichier JSON dans le dossier.
 
 Les extraits viennent de l'API publique Deezer (MP3 de 30 s, sans authentification). Leurs URLs
 **expirent au bout d'environ 30 min** : le serveur appelle `GET https://api.deezer.com/track/{deezerId}`
 juste avant chaque `audio:start` pour obtenir une URL fraîche (recherche par titre + artiste si pas de
-`deezerId`). Pour figer les `deezerId` et les pochettes :
+`deezerId`). Pour figer les `deezerId` et les pochettes (recommandé : plus rapide en jeu, et permet de vérifier les
+correspondances) :
 
 ```bash
-npm run playlist:resolve            # titres sans deezerId
-npm run playlist:resolve -- --force # tout re-résoudre
+npm run playlist:resolve                  # toutes les playlists, titres sans deezerId
+npm run playlist:resolve -- disney        # une seule playlist
+npm run playlist:resolve -- --force       # tout re-résoudre
 ```
+
+Le script affiche ce que Deezer a trouvé pour chaque titre : vérifie surtout Disney (version française)
+et les génériques, et corrige à la main le `deezerId` si besoin.
 
 Si un extrait ne peut pas être lu, `/host` affiche une alerte avec « Passer la manche ».
 
