@@ -17,7 +17,7 @@ function setup(options: { maxRounds?: number; players?: string[] } = {}) {
     audioStop: vi.fn(),
     reveal: vi.fn(),
   } satisfies GameNotifier;
-  const game = new Game({ tracks, notifier, maxRounds: options.maxRounds ?? 3, autoNextSeconds: 0 });
+  const game = new Game({ tracks, notifier, maxRounds: options.maxRounds ?? 3, autoNextSeconds: 0, bonuses: false });
   for (const id of options.players ?? ['alice', 'bob', 'carol']) game.joinPlayer(id, id.toUpperCase());
   return { game, notifier };
 }

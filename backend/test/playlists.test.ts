@@ -31,7 +31,7 @@ describe('playlist selection', () => {
       { id: 'a', name: 'A', trackCount: 30 },
       { id: 'b', name: 'B', trackCount: 8 },
     ]);
-    expect(game.settings).toEqual({ playlistIds: ['a'], rounds: 15, jokes: true, autoNextSeconds: 10 });
+    expect(game.settings).toEqual({ playlistIds: ['a'], rounds: 15, jokes: true, autoNextSeconds: 10, bonuses: true });
     game.startGame();
     expect(game.totalRounds).toBe(15);
     game.dispose();
@@ -119,7 +119,7 @@ describe('joke answers', () => {
   }));
 
   it('replaces one wrong choice with a joke, worth 0 point', () => {
-    const game = new Game({ tracks });
+    const game = new Game({ tracks, bonuses: false });
     game.joinPlayer('p', 'P');
     game.joinPlayer('q', 'Q');
     game.startGame();

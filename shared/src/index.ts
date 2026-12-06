@@ -56,10 +56,21 @@ export interface LeaderboardEntry {
   rank: number;
 }
 
+export interface BonusLine {
+  kind: 'golden' | 'streak' | 'solo' | 'catchUp' | 'missStreak';
+  label: string;
+  /** Negative for a penalty. */
+  points: number;
+}
+
 export interface RoundScoreEntry {
   playerId: string;
   name: string;
+  /** Total of the round: base points + bonuses - penalties. */
   points: number;
+  /** Points from the answer alone (10, 9, 8…). */
+  basePoints: number;
+  bonuses: BonusLine[];
   correct: boolean;
   answered: boolean;
 }
@@ -91,6 +102,8 @@ export interface GameSettings {
   jokes: boolean;
   /** Seconds on the reveal screen before the next round starts by itself; 0 = manual. */
   autoNextSeconds: number;
+  /** Streaks, golden round, alone against all, miss-streak penalty, catch-up bonus. */
+  bonuses: boolean;
 }
 
 /** Snapshot of the room for the TV screen. Never contains the current track title while playing. */
@@ -111,6 +124,8 @@ export interface HostState {
   /** During REVEAL: time left before the next round starts by itself. */
   nextRoundInMs: number | null;
   reveal: RevealPayload | null;
+  /** The current round is the golden round (points doubled). */
+  golden: boolean;
   leaderboard: LeaderboardEntry[];
 }
 
@@ -130,7 +145,9 @@ export interface PlayerState {
   /** During REVEAL: time left before the next round starts by itself. */
   nextRoundInMs: number | null;
   /** This player's result once the round is revealed. */
-  lastRound: { correctLabel: string; points: number; correct: boolean } | null;
+  lastRound: { correctLabel: string; points: number; correct: boolean; bonuses: BonusLine[] } | null;
+  /** The current round is the golden round (points doubled). */
+  golden: boolean;
   leaderboard: LeaderboardEntry[];
 }
 
@@ -164,6 +181,16 @@ export const RECONNECT_GRACE_MS = 15_000;
 export const POINTS_FIRST_CORRECT = 10;
 /** Minimum for any correct answer (11th and later correct answers). */
 export const POINTS_MIN_CORRECT = 1;
+/** Correct answers in a row from which each one earns STREAK_BONUS. */
+export const STREAK_MIN = 3;
+export const STREAK_BONUS = 2;
+/** Bonus when a single player finds the song. */
+export const SOLO_BONUS = 5;
+/** Bonus on a correct answer for the 2 last players of the ranking. */
+export const CATCH_UP_BONUS = 1;
+/** Every MISS_STREAK_LENGTH rounds in a row without a correct answer: -MISS_STREAK_PENALTY. */
+export const MISS_STREAK_LENGTH = 3;
+export const MISS_STREAK_PENALTY = 2;
 
 /** Points for the n-th correct answer of a round (0-based rank, by arrival order). */
 export function pointsForCorrectRank(rank: number): number {

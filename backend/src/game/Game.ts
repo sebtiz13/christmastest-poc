@@ -6,6 +6,7 @@ import {
   pointsForCorrectRank,
   type Choice,
   type GamePhase,
+  type BonusLine,
   type GameSettings,
   type PlaylistInfo,
   type HostState,
@@ -17,6 +18,7 @@ import {
   type Track,
 } from '@blindtest/shared';
 import { sample, shuffle } from './random.js';
+import { computeRoundBonuses, type Outcome } from './bonuses.js';
 
 const DEFAULT_AUTO_NEXT_SECONDS = 10;
 
@@ -50,6 +52,8 @@ export interface GameOptions {
   jokes?: boolean;
   /** Seconds on the reveal screen before the next round starts by itself (0 = wait for the host). */
   autoNextSeconds?: number;
+  /** Streaks, golden round, alone against all, penalties, catch-up (default true). */
+  bonuses?: boolean;
   /**
    * Called right before a round starts, to fetch a fresh preview URL
    * (Deezer preview links expire after ~30 minutes). Errors are swallowed:
@@ -105,6 +109,14 @@ export class Game {
   private roundsSetting: number;
   private jokesEnabled: boolean;
   private autoNextSeconds: number;
+  private bonusesEnabled: boolean;
+  /** Round played at double points, picked at random when the game starts. */
+  goldenRoundIndex: number | null = null;
+  /** outcomes[roundIndex][playerId], for streaks. */
+  private outcomes: Record<number, Record<string, Outcome>> = {};
+  /** Points of the answer alone, before bonuses. */
+  private baseScores: Record<number, Record<string, number>> = {};
+  private roundBonuses: Record<number, Record<string, BonusLine[]>> = {};
   private revealTimer: ReturnType<typeof setTimeout> | null = null;
   private revealEndsAt: number | null = null;
   private readonly random: () => number;
@@ -124,6 +136,7 @@ export class Game {
     this.roundsSetting = options.maxRounds ?? 0;
     this.jokesEnabled = options.jokes ?? true;
     this.autoNextSeconds = options.autoNextSeconds ?? DEFAULT_AUTO_NEXT_SECONDS;
+    this.bonusesEnabled = options.bonuses ?? true;
     this.random = options.random ?? Math.random;
     this.roundTimeoutMs = options.roundTimeoutMs ?? ROUND_SAFETY_TIMEOUT_MS;
     this.reconnectGraceMs = options.reconnectGraceMs ?? RECONNECT_GRACE_MS;
@@ -172,7 +185,7 @@ export class Game {
   }
 
   get settings(): GameSettings {
-    return { playlistIds: [...this.playlistIds], rounds: this.roundsSetting, jokes: this.jokesEnabled, autoNextSeconds: this.autoNextSeconds };
+    return { playlistIds: [...this.playlistIds], rounds: this.roundsSetting, jokes: this.jokesEnabled, autoNextSeconds: this.autoNextSeconds, bonuses: this.bonusesEnabled };
   }
 
   /** Host picks the playlists and the number of rounds (lobby only). */
@@ -189,6 +202,7 @@ export class Game {
       this.roundsSetting = rounds;
     }
     if (settings.jokes !== undefined) this.jokesEnabled = Boolean(settings.jokes);
+    if (settings.bonuses !== undefined) this.bonusesEnabled = Boolean(settings.bonuses);
     if (settings.autoNextSeconds !== undefined) {
       const seconds = Math.floor(Number(settings.autoNextSeconds));
       if (!Number.isFinite(seconds) || seconds < 0 || seconds > 600) return false;
@@ -286,6 +300,9 @@ export class Game {
     if (pool.length === 0) return false;
     const count = this.roundsSetting > 0 ? Math.min(pool.length, this.roundsSetting) : pool.length;
     this.rounds = shuffle(pool, this.random).slice(0, count);
+    this.resetScoring();
+    // One golden round (double points) somewhere after the first round.
+    this.goldenRoundIndex = count >= 3 ? 1 + Math.floor(this.random() * (count - 1)) : null;
     this.beginRound(0);
     return true;
   }
@@ -309,6 +326,7 @@ export class Game {
     }
     round.answers.set(playerId, { choiceId, correct });
     roundScores[playerId] = points;
+    (this.baseScores[round.index] ??= {})[playerId] = points;
 
     this.notifier.stateChanged();
     this.endRoundIfEveryoneDone();
@@ -351,7 +369,7 @@ export class Game {
   /** Admin: wipe the current round (scores, answers, timers) and replay it from 0s. */
   restartRound(): boolean {
     if ((this.phase !== 'PLAYING_QCM' && this.phase !== 'REVEAL') || this.roundIndex < 0) return false;
-    delete this.scores[this.roundIndex];
+    for (const table of [this.scores, this.baseScores, this.outcomes, this.roundBonuses]) delete table[this.roundIndex];
     this.beginRound(this.roundIndex);
     return true;
   }
@@ -375,7 +393,8 @@ export class Game {
     this.roundIndex = -1;
     this.round = null;
     this.rounds = [];
-    this.scores = {};
+    this.resetScoring();
+    this.goldenRoundIndex = null;
     this.lastReveal = null;
     for (const [id, player] of this.players) {
       if (player.connections === 0) this.players.delete(id);
@@ -475,8 +494,31 @@ export class Game {
     if (this.phase !== 'PLAYING_QCM' || !round) return;
     this.clearRoundTimers();
 
-    const roundScores = (this.scores[round.index] ??= {});
-    for (const playerId of round.eligible) roundScores[playerId] ??= 0;
+    const r = round.index;
+    const eligible = [...round.eligible];
+    const base = (this.baseScores[r] ??= {});
+    for (const playerId of eligible) base[playerId] ??= 0;
+    this.outcomes[r] = Object.fromEntries(
+      eligible.map((p): [string, Outcome] => [
+        p,
+        round.answers.get(p)?.correct ? 'correct' : round.answers.has(p) ? 'wrong' : 'none',
+      ]),
+    );
+    if (this.bonusesEnabled) {
+      const result = computeRoundBonuses({
+        eligible,
+        basePoints: base,
+        history: Array.from({ length: r + 1 }, (_, i) => this.outcomes[i] ?? {}),
+        totalsBefore: Object.fromEntries(eligible.map((p) => [p, this.totalBefore(p, r)])),
+        golden: this.goldenRoundIndex === r,
+      });
+      this.scores[r] = result.points;
+      this.roundBonuses[r] = result.bonuses;
+    } else {
+      this.scores[r] = { ...base };
+      this.roundBonuses[r] = {};
+    }
+    const roundScores = this.scores[r]!;
 
     this.phase = 'REVEAL';
     this.lastReveal = {
@@ -487,6 +529,8 @@ export class Game {
           playerId,
           name: this.players.get(playerId)?.name ?? '?',
           points: roundScores[playerId] ?? 0,
+          basePoints: base[playerId] ?? 0,
+          bonuses: this.roundBonuses[r]?.[playerId] ?? [],
           correct: round.answers.get(playerId)?.correct ?? false,
           answered: round.answers.has(playerId),
         }))
@@ -521,6 +565,31 @@ export class Game {
   }
 
   // -------------------------------------------------------------- snapshots
+
+  private resetScoring(): void {
+    this.scores = {};
+    this.baseScores = {};
+    this.outcomes = {};
+    this.roundBonuses = {};
+  }
+
+  /** Total of the rounds before `roundIndex`. */
+  private totalBefore(playerId: string, roundIndex: number): number {
+    let total = 0;
+    for (const [index, perPlayer] of Object.entries(this.scores)) {
+      if (Number(index) < roundIndex) total += perPlayer[playerId] ?? 0;
+    }
+    return total;
+  }
+
+  /** The round being played or revealed is the golden one. */
+  private get isGoldenRound(): boolean {
+    return (
+      this.bonusesEnabled &&
+      this.goldenRoundIndex === this.roundIndex &&
+      (this.phase === 'PLAYING_QCM' || this.phase === 'REVEAL')
+    );
+  }
 
   /** Total per player. While a round is being played its points stay hidden. */
   totalScore(playerId: string, includeCurrentRound = this.phase !== 'PLAYING_QCM'): number {
@@ -593,6 +662,7 @@ export class Game {
       remainingMs: this.remainingMs(),
       nextRoundInMs: this.nextRoundInMs(),
       reveal: this.phase === 'REVEAL' ? this.lastReveal : null,
+      golden: this.isGoldenRound,
       leaderboard: this.leaderboard(),
     };
   }
@@ -610,6 +680,7 @@ export class Game {
           correctLabel: formatChoiceLabel(this.lastReveal.correctTrack),
           points: entry.points,
           correct: entry.correct,
+          bonuses: entry.bonuses,
         };
       }
     }
@@ -625,6 +696,7 @@ export class Game {
       remainingMs: this.remainingMs(),
       nextRoundInMs: this.nextRoundInMs(),
       lastRound,
+      golden: this.isGoldenRound,
       leaderboard: this.leaderboard(),
     };
   }

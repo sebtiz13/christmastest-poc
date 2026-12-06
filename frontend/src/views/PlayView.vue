@@ -7,6 +7,7 @@ import { useCountdown } from '../composables/useCountdown';
 import { useWakeLock } from '../composables/useWakeLock';
 import Leaderboard from '../components/Leaderboard.vue';
 import Podium from '../components/Podium.vue';
+import BonusChips from '../components/BonusChips.vue';
 
 const playerId = getPlayerId();
 const socket = createSocket();
@@ -122,6 +123,7 @@ onBeforeUnmount(() => socket.close());
 
       <!-- PLAYING -->
       <section v-else-if="phase === 'PLAYING_QCM'" class="qcm">
+        <p v-if="state.golden" class="golden-banner small">🌟 Manche dorée : points doublés !</p>
         <template v-if="state.choices">
           <div class="timer small">{{ countdown ?? '' }}s</div>
           <div class="choices">
@@ -154,6 +156,10 @@ onBeforeUnmount(() => socket.close());
           <p class="verdict" :class="{ good: state.lastRound.correct }">
             {{ state.lastRound.correct ? `Bravo ! +${state.lastRound.points} pt${state.lastRound.points > 1 ? 's' : ''}` : 'Raté !' }}
           </p>
+          <p v-if="!state.lastRound.correct && state.lastRound.points < 0" class="verdict">
+            {{ state.lastRound.points }} pts
+          </p>
+          <BonusChips :bonuses="state.lastRound.bonuses" />
           <p class="muted">La réponse était</p>
           <p class="correct-label">{{ state.lastRound.correctLabel }}</p>
         </template>

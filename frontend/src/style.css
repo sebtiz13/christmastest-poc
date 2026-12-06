@@ -255,3 +255,28 @@ h1, h2, h3 { margin: 0; }
   background: rgba(0, 0, 0, 0.25);
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------------------------------------------------------- bonuses */
+.golden-banner {
+  margin: 0;
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b8862b, var(--gold), #b8862b);
+  color: #2b1d00;
+  font-weight: 800;
+  font-size: 1.6rem;
+  text-align: center;
+  animation: pulse 0.8s infinite alternate;
+}
+.golden-banner.small { font-size: 1rem; display: inline-block; margin-bottom: 0.5rem; }
+.bonus-chips { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; margin-left: 0.4rem; justify-content: center; }
+.bonus-chip {
+  font-size: 0.8rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(76, 195, 138, 0.18);
+  color: var(--green);
+  white-space: nowrap;
+}
+.bonus-chip.malus, .malus { background: rgba(226, 72, 61, 0.18); color: var(--red); }
+.round-scores strong.malus { color: var(--red); background: none; }

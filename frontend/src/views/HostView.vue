@@ -7,6 +7,7 @@ import { useCountdown } from '../composables/useCountdown';
 import { useWakeLock } from '../composables/useWakeLock';
 import Leaderboard from '../components/Leaderboard.vue';
 import Podium from '../components/Podium.vue';
+import BonusChips from '../components/BonusChips.vue';
 
 // 0.1s of silence, played inside the "Start" click to unlock audio on strict browsers (Safari).
 const SILENCE =
@@ -298,6 +299,14 @@ onBeforeUnmount(() => {
           <label class="rounds">
             <input
               type="checkbox"
+              :checked="state.settings.bonuses"
+              @change="configure({ bonuses: ($event.target as HTMLInputElement).checked })"
+            />
+            Bonus et malus 🔥 (séries, manche dorée, seul contre tous…)
+          </label>
+          <label class="rounds">
+            <input
+              type="checkbox"
               :checked="state.settings.jokes"
               @change="configure({ jokes: ($event.target as HTMLInputElement).checked })"
             />
@@ -315,6 +324,7 @@ onBeforeUnmount(() => {
       <div class="equalizer" :class="{ paused: audioBlocked || audioError }">
         <span v-for="i in 7" :key="i" />
       </div>
+      <p v-if="state?.golden" class="golden-banner">🌟 Manche dorée : points doublés ! 🌟</p>
       <p class="big-question">Quel est ce titre ?</p>
       <div class="timer">{{ countdown ?? '' }}<small>s</small></div>
       <p class="muted">{{ answeredCount }} / {{ eligibleCount }} réponses</p>
@@ -332,13 +342,15 @@ onBeforeUnmount(() => {
         <img v-if="reveal.correctTrack.coverUrl" class="cover" :src="reveal.correctTrack.coverUrl" alt="" />
         <div v-else class="cover placeholder">🎵</div>
         <div>
+          <p v-if="state?.golden" class="golden-banner small">🌟 Manche dorée</p>
           <p class="muted">C'était…</p>
           <h2 class="track-title">{{ reveal.correctTrack.title }}</h2>
           <p class="track-artist">{{ reveal.correctTrack.artist }}</p>
           <ul class="round-scores">
             <li v-for="s in reveal.roundScores" :key="s.playerId" :class="{ correct: s.correct }">
               {{ s.correct ? '✅' : s.answered ? '❌' : '⌛' }} {{ s.name }}
-              <strong v-if="s.points">+{{ s.points }}</strong>
+              <strong v-if="s.points" :class="{ malus: s.points < 0 }">{{ s.points > 0 ? `+${s.points}` : s.points }}</strong>
+              <BonusChips :bonuses="s.bonuses" />
             </li>
           </ul>
         </div>

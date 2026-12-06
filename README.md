@@ -105,6 +105,14 @@ frontend/  Vue 3 + Vite ; views/HostView.vue, views/PlayView.vue
 - Une manche se termine quand tous les joueurs éligibles ont répondu, sur `host:audioEnded`, ou après 32 s.
 - Barème dégressif selon l'ordre d'arrivée des bonnes réponses (`qcm:answer`) : 10 pts pour la première,
   9 pour la deuxième… jusqu'à 1 pt minimum ; 0 pour une mauvaise réponse ou sans réponse ;
+- Bonus et malus (désactivables dans le lobby) :
+  - 🌟 **Manche dorée** : une manche tirée au hasard (jamais la 1re) compte double, annoncée sur la TV ;
+  - 🔥 **Série** : +2 pts à chaque bonne réponse à partir de la 3e d'affilée ;
+  - 🦸 **Seul contre tous** : +5 pts si un seul joueur trouve (2 joueurs minimum) ;
+  - 🚀 **Bonus remontée** : +1 pt sur une bonne réponse pour les 2 derniers du classement (3 joueurs
+    minimum, s'ils sont derrière le premier) ;
+  - 🥶 **Ratés d'affilée** : −2 pts toutes les 3 manches d'affilée sans bonne réponse (mauvaise ou pas de
+    réponse), sauf pour le dernier du classement ; le score ne descend jamais sous 0 ;
   stocké dans `scores[roundIndex][playerId]`.
 - Joueur déconnecté sans avoir répondu : « en attente » 15 s puis « absent » ; il revient à la manche suivante.
 - `/host` rafraîchi : resynchronisation complète, l'audio reprend à la bonne position.
