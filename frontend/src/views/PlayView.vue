@@ -22,6 +22,7 @@ const sending = ref(false);
 const joined = computed(() => !!state.value?.me);
 const phase = computed(() => state.value?.phase ?? 'LOBBY');
 const countdown = useCountdown(toRef(() => state.value?.remainingMs));
+const nextRoundIn = useCountdown(toRef(() => state.value?.nextRoundInMs));
 const locked = computed(() => !!state.value?.answerId || sending.value);
 const myEntry = computed(() => state.value?.leaderboard.find((e) => e.playerId === playerId) ?? null);
 
@@ -157,6 +158,9 @@ onBeforeUnmount(() => socket.close());
           <p class="correct-label">{{ state.lastRound.correctLabel }}</p>
         </template>
         <p v-else class="muted">Regarde la télé pour la réponse !</p>
+        <p v-if="nextRoundIn !== null" class="muted">
+          {{ state.roundIndex + 1 >= state.totalRounds ? 'Podium' : 'Prochaine manche' }} dans {{ nextRoundIn }} s
+        </p>
         <p v-if="myEntry" class="rank">Tu es {{ myEntry.rank === 1 ? '1er' : `${myEntry.rank}e` }} avec {{ myEntry.score }} pts</p>
       </section>
 

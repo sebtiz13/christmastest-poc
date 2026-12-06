@@ -89,6 +89,8 @@ export interface GameSettings {
   rounds: number;
   /** Propose a joke answer when the track has some. */
   jokes: boolean;
+  /** Seconds on the reveal screen before the next round starts by itself; 0 = manual. */
+  autoNextSeconds: number;
 }
 
 /** Snapshot of the room for the TV screen. Never contains the current track title while playing. */
@@ -106,6 +108,8 @@ export interface HostState {
   audio: (AudioStartPayload & { elapsedMs: number }) | null;
   /** Remaining milliseconds before the 32s safety timer ends the round. */
   remainingMs: number | null;
+  /** During REVEAL: time left before the next round starts by itself. */
+  nextRoundInMs: number | null;
   reveal: RevealPayload | null;
   leaderboard: LeaderboardEntry[];
 }
@@ -123,6 +127,8 @@ export interface PlayerState {
   /** Choice validated by this player in the current round. */
   answerId: string | null;
   remainingMs: number | null;
+  /** During REVEAL: time left before the next round starts by itself. */
+  nextRoundInMs: number | null;
   /** This player's result once the round is revealed. */
   lastRound: { correctLabel: string; points: number; correct: boolean } | null;
   leaderboard: LeaderboardEntry[];

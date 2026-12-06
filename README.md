@@ -28,7 +28,8 @@ Variables : `PORT` (3000), `HOST` (0.0.0.0), `ROUNDS` (nombre de manches par dé
 
 Chaque fichier de `backend/data/playlists/` est une playlist. Dans le lobby de `/host`, on en coche
 une ou plusieurs (bouton « 🔀 Toutes »), mélangées ensemble ; les mauvaises réponses viennent toujours de
-la playlist du titre joué. On y choisit aussi le nombre de manches :
+la playlist du titre joué. On y choisit aussi l'enchaînement des manches (automatique 10 s après la
+révélation par défaut, ou au clic) et le nombre de manches :
 
 | Fichier | Playlist | Titres |
 | --- | --- | --- |

@@ -28,6 +28,8 @@ let current: { url: string; roundIndex: number } | null = null;
 
 const phase = computed(() => state.value?.phase ?? 'LOBBY');
 const countdown = useCountdown(toRef(() => state.value?.remainingMs));
+const nextRoundIn = useCountdown(toRef(() => state.value?.nextRoundInMs));
+const autoNextOptions = [0, 5, 10, 15, 20, 30];
 const connectedPlayers = computed(() => state.value?.players.filter((p) => p.connected) ?? []);
 const reveal = computed(() => state.value?.reveal ?? null);
 const roundPoints = computed(() =>
@@ -283,6 +285,17 @@ onBeforeUnmount(() => {
             </select>
           </label>
           <label class="rounds">
+            Manche suivante
+            <select
+              :value="state.settings.autoNextSeconds"
+              @change="configure({ autoNextSeconds: Number(($event.target as HTMLSelectElement).value) })"
+            >
+              <option v-for="n in autoNextOptions" :key="n" :value="n">
+                {{ n === 0 ? 'au clic' : `auto après ${n} s` }}
+              </option>
+            </select>
+          </label>
+          <label class="rounds">
             <input
               type="checkbox"
               :checked="state.settings.jokes"
@@ -335,6 +348,7 @@ onBeforeUnmount(() => {
         <Leaderboard :entries="reveal.leaderboard" :round-points="roundPoints" />
         <button class="btn big" :disabled="state?.loading" @click="nextRound">
           {{ state?.loading ? 'Chargement…' : isLastRound ? '🏆 Voir le podium' : 'Manche suivante ▶' }}
+          <span v-if="nextRoundIn !== null && !state?.loading" class="auto-next">{{ nextRoundIn }} s</span>
         </button>
       </div>
     </section>

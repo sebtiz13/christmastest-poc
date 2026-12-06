@@ -31,7 +31,7 @@ describe('playlist selection', () => {
       { id: 'a', name: 'A', trackCount: 30 },
       { id: 'b', name: 'B', trackCount: 8 },
     ]);
-    expect(game.settings).toEqual({ playlistIds: ['a'], rounds: 15, jokes: true });
+    expect(game.settings).toEqual({ playlistIds: ['a'], rounds: 15, jokes: true, autoNextSeconds: 10 });
     game.startGame();
     expect(game.totalRounds).toBe(15);
     game.dispose();

@@ -19,6 +19,8 @@ import {
 } from '@blindtest/shared';
 import { sample, shuffle } from './random.js';
 
+const DEFAULT_AUTO_NEXT_SECONDS = 10;
+
 /** Side effects the game asks the transport layer (Socket.io) to perform. */
 export interface GameNotifier {
   /** Something changed: every client should receive a fresh `room:state`. */
@@ -47,6 +49,8 @@ export interface GameOptions {
   maxRounds?: number;
   /** Offer a joke answer when the track has some (default true). */
   jokes?: boolean;
+  /** Seconds on the reveal screen before the next round starts by itself (0 = wait for the host). */
+  autoNextSeconds?: number;
   /**
    * Called right before a round starts, to fetch a fresh preview URL
    * (Deezer preview links expire after ~30 minutes). Errors are swallowed:
@@ -101,6 +105,9 @@ export class Game {
   /** Rounds per game chosen by the host (0 = whole playlist). */
   private roundsSetting: number;
   private jokesEnabled: boolean;
+  private autoNextSeconds: number;
+  private revealTimer: ReturnType<typeof setTimeout> | null = null;
+  private revealEndsAt: number | null = null;
   private readonly random: () => number;
   private readonly roundTimeoutMs: number;
   private readonly reconnectGraceMs: number;
@@ -117,6 +124,7 @@ export class Game {
     this.playlistIds = this.playlists[0] ? [this.playlists[0].id] : [];
     this.roundsSetting = options.maxRounds ?? 0;
     this.jokesEnabled = options.jokes ?? true;
+    this.autoNextSeconds = options.autoNextSeconds ?? DEFAULT_AUTO_NEXT_SECONDS;
     this.random = options.random ?? Math.random;
     this.roundTimeoutMs = options.roundTimeoutMs ?? ROUND_SAFETY_TIMEOUT_MS;
     this.reconnectGraceMs = options.reconnectGraceMs ?? RECONNECT_GRACE_MS;
@@ -165,7 +173,7 @@ export class Game {
   }
 
   get settings(): GameSettings {
-    return { playlistIds: [...this.playlistIds], rounds: this.roundsSetting, jokes: this.jokesEnabled };
+    return { playlistIds: [...this.playlistIds], rounds: this.roundsSetting, jokes: this.jokesEnabled, autoNextSeconds: this.autoNextSeconds };
   }
 
   /** Host picks the playlists and the number of rounds (lobby only). */
@@ -182,6 +190,11 @@ export class Game {
       this.roundsSetting = rounds;
     }
     if (settings.jokes !== undefined) this.jokesEnabled = Boolean(settings.jokes);
+    if (settings.autoNextSeconds !== undefined) {
+      const seconds = Math.floor(Number(settings.autoNextSeconds));
+      if (!Number.isFinite(seconds) || seconds < 0 || seconds > 600) return false;
+      this.autoNextSeconds = seconds;
+    }
     this.notifier.stateChanged();
     return true;
   }
@@ -481,6 +494,10 @@ export class Game {
       leaderboard: this.leaderboard(),
     };
     this.notifier.audioStop();
+    if (this.autoNextSeconds > 0) {
+      this.revealEndsAt = Date.now() + this.autoNextSeconds * 1000;
+      this.revealTimer = setTimeout(() => this.nextRound(), this.autoNextSeconds * 1000);
+    }
     this.notifier.reveal(this.lastReveal);
     this.notifier.stateChanged();
   }
@@ -492,6 +509,9 @@ export class Game {
   }
 
   private clearRoundTimers(): void {
+    if (this.revealTimer) clearTimeout(this.revealTimer);
+    this.revealTimer = null;
+    this.revealEndsAt = null;
     const round = this.round;
     if (!round) return;
     if (round.roundTimer) clearTimeout(round.roundTimer);
@@ -542,6 +562,12 @@ export class Game {
     };
   }
 
+  /** Time left on the reveal screen before the next round starts by itself. */
+  private nextRoundInMs(): number | null {
+    if (this.phase !== 'REVEAL' || !this.revealEndsAt) return null;
+    return Math.max(0, this.revealEndsAt - Date.now());
+  }
+
   private remainingMs(): number | null {
     if (this.phase !== 'PLAYING_QCM' || !this.round) return null;
     const safetyEnd = this.round.startedAt + this.roundTimeoutMs;
@@ -565,6 +591,7 @@ export class Game {
           ? { previewUrl: round.track.previewUrl, roundIndex: round.index, elapsedMs: Date.now() - round.startedAt }
           : null,
       remainingMs: this.remainingMs(),
+      nextRoundInMs: this.nextRoundInMs(),
       reveal: this.phase === 'REVEAL' ? this.lastReveal : null,
       leaderboard: this.leaderboard(),
     };
@@ -596,6 +623,7 @@ export class Game {
       choices: playing ? (round.choicesByPlayer.get(playerId) ?? null) : null,
       answerId: playing ? (round.answers.get(playerId)?.choiceId ?? null) : null,
       remainingMs: this.remainingMs(),
+      nextRoundInMs: this.nextRoundInMs(),
       lastRound,
       leaderboard: this.leaderboard(),
     };

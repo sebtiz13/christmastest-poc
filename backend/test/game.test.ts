@@ -17,7 +17,7 @@ function setup(options: { maxRounds?: number; players?: string[] } = {}) {
     audioStop: vi.fn(),
     reveal: vi.fn(),
   } satisfies GameNotifier;
-  const game = new Game({ tracks, notifier, maxRounds: options.maxRounds ?? 3 });
+  const game = new Game({ tracks, notifier, maxRounds: options.maxRounds ?? 3, autoNextSeconds: 0 });
   for (const id of options.players ?? ['alice', 'bob', 'carol']) game.joinPlayer(id, id.toUpperCase());
   return { game, notifier };
 }
@@ -400,5 +400,54 @@ describe('player snapshot', () => {
     vi.advanceTimersByTime(1_000);
     game.restartRound();
     expect(game.playerState('alice').roundId).not.toBe(first);
+  });
+});
+
+describe('automatic next round', () => {
+  it('starts the next round 10s after the reveal, and finishes after the last one', () => {
+    const game = new Game({ tracks, maxRounds: 2 });
+    game.joinPlayer('alice', 'Alice');
+    game.startGame();
+    game.audioEnded();
+    expect(game.phase).toBe('REVEAL');
+    expect(game.hostState().nextRoundInMs).toBe(10_000);
+    vi.advanceTimersByTime(9_999);
+    expect(game.phase).toBe('REVEAL');
+    vi.advanceTimersByTime(1);
+    expect(game.phase).toBe('PLAYING_QCM');
+    expect(game.roundIndex).toBe(1);
+    expect(game.hostState().nextRoundInMs).toBeNull();
+    game.audioEnded();
+    vi.advanceTimersByTime(10_000);
+    expect(game.phase).toBe('FINISHED');
+  });
+
+  it('is cancelled by a manual next round or a restart', () => {
+    const game = new Game({ tracks, maxRounds: 3 });
+    game.joinPlayer('alice', 'Alice');
+    game.startGame();
+    game.audioEnded();
+    vi.advanceTimersByTime(5_000);
+    game.nextRound();
+    expect(game.roundIndex).toBe(1);
+    vi.advanceTimersByTime(6_000);
+    expect(game.roundIndex).toBe(1); // no double jump
+    game.audioEnded();
+    game.restartRound();
+    vi.advanceTimersByTime(10_000);
+    expect(game.phase).toBe('PLAYING_QCM');
+    expect(game.roundIndex).toBe(1);
+    game.dispose();
+  });
+
+  it('can be turned off in the lobby', () => {
+    const game = new Game({ tracks });
+    game.joinPlayer('alice', 'Alice');
+    expect(game.configure({ autoNextSeconds: 0 })).toBe(true);
+    game.startGame();
+    game.audioEnded();
+    vi.advanceTimersByTime(60_000);
+    expect(game.phase).toBe('REVEAL');
+    expect(game.hostState().nextRoundInMs).toBeNull();
   });
 });
