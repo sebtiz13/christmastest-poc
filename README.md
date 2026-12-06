@@ -103,7 +103,8 @@ frontend/  Vue 3 + Vite ; views/HostView.vue, views/PlayView.vue
 États serveur : `LOBBY → PLAYING_QCM → REVEAL → … → FINISHED` (salle unique en mémoire).
 
 - Une manche se termine quand tous les joueurs éligibles ont répondu, sur `host:audioEnded`, ou après 32 s.
-- Barème : 2 pts au premier bon (ordre d'arrivée de `qcm:answer`), 1 pt aux suivants, 0 sinon ;
+- Barème dégressif selon l'ordre d'arrivée des bonnes réponses (`qcm:answer`) : 10 pts pour la première,
+  9 pour la deuxième… jusqu'à 1 pt minimum ; 0 pour une mauvaise réponse ou sans réponse ;
   stocké dans `scores[roundIndex][playerId]`.
 - Joueur déconnecté sans avoir répondu : « en attente » 15 s puis « absent » ; il revient à la manche suivante.
 - `/host` rafraîchi : resynchronisation complète, l'audio reprend à la bonne position.

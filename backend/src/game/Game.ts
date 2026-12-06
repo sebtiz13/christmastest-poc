@@ -1,10 +1,9 @@
 import {
   MAX_NAME_LENGTH,
-  POINTS_CORRECT,
-  POINTS_FIRST_CORRECT,
   RECONNECT_GRACE_MS,
   ROUND_SAFETY_TIMEOUT_MS,
   formatChoiceLabel,
+  pointsForCorrectRank,
   type Choice,
   type GamePhase,
   type GameSettings,
@@ -304,8 +303,9 @@ export class Game {
     const roundScores = (this.scores[round.index] ??= {});
     let points = 0;
     if (correct) {
-      const someoneAlreadyRight = [...round.answers.values()].some((a) => a.correct);
-      points = someoneAlreadyRight ? POINTS_CORRECT : POINTS_FIRST_CORRECT;
+      // Decreasing by arrival order: 10 for the 1st correct answer, 9, 8… down to 1.
+      const correctBefore = [...round.answers.values()].filter((a) => a.correct).length;
+      points = pointsForCorrectRank(correctBefore);
     }
     round.answers.set(playerId, { choiceId, correct });
     roundScores[playerId] = points;

@@ -160,8 +160,15 @@ export interface ClientToServerEvents {
 
 export const ROUND_SAFETY_TIMEOUT_MS = 32_000;
 export const RECONNECT_GRACE_MS = 15_000;
-export const POINTS_FIRST_CORRECT = 2;
-export const POINTS_CORRECT = 1;
+/** Points for the 1st correct answer of a round; each next correct answer gets 1 less. */
+export const POINTS_FIRST_CORRECT = 10;
+/** Minimum for any correct answer (11th and later correct answers). */
+export const POINTS_MIN_CORRECT = 1;
+
+/** Points for the n-th correct answer of a round (0-based rank, by arrival order). */
+export function pointsForCorrectRank(rank: number): number {
+  return Math.max(POINTS_MIN_CORRECT, POINTS_FIRST_CORRECT - rank);
+}
 export const MAX_NAME_LENGTH = 20;
 
 export function formatChoiceLabel(track: Pick<Track, 'title' | 'artist'>): string {

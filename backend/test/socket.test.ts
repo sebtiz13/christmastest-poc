@@ -82,7 +82,7 @@ describe('socket protocol', () => {
     phone.emit('qcm:answer', { roundIndex: 0, choiceId: game.currentTrack!.id });
     const payload = (await reveal) as RevealPayload;
     await stop;
-    expect(payload.roundScores).toEqual([{ playerId: 'p1', name: 'Alice', points: 2, correct: true, answered: true }]);
+    expect(payload.roundScores).toEqual([{ playerId: 'p1', name: 'Alice', points: 10, correct: true, answered: true }]);
   });
 
   it('ignores host commands from a player socket', async () => {

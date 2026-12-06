@@ -130,7 +130,7 @@ describe('joke answers', () => {
     expect(choices.map((c) => c.id)).toContain(game.currentTrack!.id);
     game.submitAnswer('p', 0, jokes[0]!.id);
     game.submitAnswer('q', 0, game.currentTrack!.id);
-    expect(game.scores[0]).toEqual({ p: 0, q: 2 });
+    expect(game.scores[0]).toEqual({ p: 0, q: 10 });
     game.dispose();
   });
 

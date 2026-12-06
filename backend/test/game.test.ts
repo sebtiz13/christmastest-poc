@@ -156,24 +156,41 @@ describe('state transitions', () => {
 });
 
 describe('scoring', () => {
-  it('gives 2 points to the first correct answer, 1 to the others, 0 otherwise', () => {
+  it('gives 10 points to the first correct answer, then 9, 8… and 0 for a wrong one', () => {
     const { game } = setup({ players: ['alice', 'bob', 'carol', 'dave'] });
     game.startGame();
     game.submitAnswer('bob', 0, wrongId(game, 'bob'));
     game.submitAnswer('carol', 0, correctId(game));
     game.submitAnswer('alice', 0, correctId(game));
     game.audioEnded(); // dave never answers
-    expect(game.scores[0]).toEqual({ bob: 0, carol: 2, alice: 1, dave: 0 });
+    expect(game.scores[0]).toEqual({ bob: 0, carol: 10, alice: 9, dave: 0 });
 
     const reveal = game.hostState().reveal!;
     expect(reveal.correctTrack.id).toBe(game.currentTrack!.id);
     expect(reveal.roundScores.map((s) => [s.playerId, s.points])).toEqual([
-      ['carol', 2],
-      ['alice', 1],
+      ['carol', 10],
+      ['alice', 9],
       ['bob', 0],
       ['dave', 0],
     ]);
-    expect(reveal.leaderboard[0]).toMatchObject({ playerId: 'carol', score: 2, rank: 1 });
+    expect(reveal.leaderboard[0]).toMatchObject({ playerId: 'carol', score: 10, rank: 1 });
+  });
+
+  it('goes down one point per correct answer, never below 1', () => {
+    const ids = Array.from({ length: 12 }, (_, i) => `p${i}`);
+    const { game } = setup({ players: ids });
+    game.startGame();
+    for (const id of ids) game.submitAnswer(id, 0, correctId(game));
+    expect(ids.map((id) => game.scores[0]![id])).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1]);
+  });
+
+  it('does not count wrong answers in the ranking', () => {
+    const { game } = setup();
+    game.startGame();
+    game.submitAnswer('alice', 0, wrongId(game, 'alice'));
+    game.submitAnswer('bob', 0, correctId(game));
+    game.submitAnswer('carol', 0, correctId(game));
+    expect(game.scores[0]).toEqual({ alice: 0, bob: 10, carol: 9 });
   });
 
   it('accepts only one answer per player and round', () => {
@@ -182,7 +199,7 @@ describe('scoring', () => {
     expect(game.submitAnswer('alice', 0, wrongId(game, 'alice'))).toBe(true);
     expect(game.submitAnswer('alice', 0, correctId(game))).toBe(false);
     game.submitAnswer('bob', 0, correctId(game));
-    expect(game.scores[0]).toEqual({ alice: 0, bob: 2 });
+    expect(game.scores[0]).toEqual({ alice: 0, bob: 10 });
   });
 
   it('rejects answers for another round or outside the proposed choices', () => {
@@ -200,10 +217,10 @@ describe('scoring', () => {
     game.audioEnded();
     game.nextRound();
     game.submitAnswer('alice', 1, correctId(game));
-    expect(game.playerState('alice').me!.score).toBe(2);
+    expect(game.playerState('alice').me!.score).toBe(10);
     game.audioEnded();
-    expect(game.playerState('alice').me!.score).toBe(4);
-    expect(game.playerState('alice').lastRound).toMatchObject({ points: 2, correct: true });
+    expect(game.playerState('alice').me!.score).toBe(20);
+    expect(game.playerState('alice').lastRound).toMatchObject({ points: 10, correct: true });
   });
 });
 
@@ -223,7 +240,7 @@ describe('restartRound', () => {
     expect(game.phase).toBe('PLAYING_QCM');
     expect(game.roundIndex).toBe(1);
     expect(game.currentTrack).toBe(track);
-    expect(game.scores[0]).toEqual({ alice: 2, bob: 0, carol: 0 });
+    expect(game.scores[0]).toEqual({ alice: 10, bob: 0, carol: 0 });
     expect(game.scores[1]).toBeUndefined();
     expect(game.playerState('alice').answerId).toBeNull();
     expect(game.hostState().remainingMs).toBe(32_000);
@@ -237,8 +254,8 @@ describe('restartRound', () => {
     game.submitAnswer('alice', 1, correctId(game));
     game.submitAnswer('bob', 1, correctId(game));
     game.audioEnded();
-    expect(game.scores[1]).toEqual({ alice: 2, bob: 1, carol: 0 });
-    expect(game.totalScore('alice')).toBe(4);
+    expect(game.scores[1]).toEqual({ alice: 10, bob: 9, carol: 0 });
+    expect(game.totalScore('alice')).toBe(20);
   });
 
   it('can replay a round that was already revealed', () => {
@@ -346,7 +363,7 @@ describe('player disconnection', () => {
     game.disconnectPlayer('carol');
     expect(game.playerStatus('carol')).toBe('answered');
     game.audioEnded();
-    expect(game.scores[0]!.carol).toBe(2);
+    expect(game.scores[0]!.carol).toBe(10);
   });
 
   it('only counts a player as gone when their last tab closes', () => {
