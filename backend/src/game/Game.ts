@@ -1,0 +1,518 @@
+import {
+  MAX_NAME_LENGTH,
+  POINTS_CORRECT,
+  POINTS_FIRST_CORRECT,
+  RECONNECT_GRACE_MS,
+  ROUND_SAFETY_TIMEOUT_MS,
+  formatChoiceLabel,
+  type Choice,
+  type GamePhase,
+  type HostState,
+  type LeaderboardEntry,
+  type PlayerRoundStatus,
+  type PlayerState,
+  type PlayerSummary,
+  type RevealPayload,
+  type Track,
+} from '@blindtest/shared';
+import { sample, shuffle } from './random.js';
+
+/** Side effects the game asks the transport layer (Socket.io) to perform. */
+export interface GameNotifier {
+  /** Something changed: every client should receive a fresh `room:state`. */
+  stateChanged(): void;
+  audioStart(payload: { previewUrl: string; roundIndex: number }): void;
+  audioStop(): void;
+  reveal(payload: RevealPayload): void;
+}
+
+export interface GameOptions {
+  tracks: Track[];
+  notifier?: Partial<GameNotifier>;
+  random?: () => number;
+  roundTimeoutMs?: number;
+  reconnectGraceMs?: number;
+  /** Limit the number of rounds per game (defaults to the whole playlist). */
+  maxRounds?: number;
+  /**
+   * Called right before a round starts, to fetch a fresh preview URL
+   * (Deezer preview links expire after ~30 minutes). Errors are swallowed:
+   * the stored URL is used and the host can skip the round on audio error.
+   */
+  prepareTrack?: (track: Track) => Promise<Track>;
+}
+
+interface Player {
+  id: string;
+  name: string;
+  /** Number of open sockets for this player (a phone may open several tabs). */
+  connections: number;
+}
+
+interface Answer {
+  choiceId: string;
+  correct: boolean;
+}
+
+interface Round {
+  index: number;
+  track: Track;
+  startedAt: number;
+  /** Same 4 options for everyone, in a different order per player. */
+  choicesByPlayer: Map<string, Choice[]>;
+  /** Players taking part in this round, fixed at round start. */
+  eligible: Set<string>;
+  /** Insertion order = arrival order of `qcm:answer`. */
+  answers: Map<string, Answer>;
+  absent: Set<string>;
+  roundTimer: ReturnType<typeof setTimeout> | null;
+  graceTimers: Map<string, ReturnType<typeof setTimeout>>;
+}
+
+export type JoinResult = { ok: true } | { ok: false; error: string };
+
+export class Game {
+  phase: GamePhase = 'LOBBY';
+  roundIndex = -1;
+  /** scores[roundIndex][playerId] = points earned in that round. */
+  scores: Record<number, Record<string, number>> = {};
+
+  private readonly players = new Map<string, Player>();
+  private readonly tracks: Track[];
+  private readonly random: () => number;
+  private readonly roundTimeoutMs: number;
+  private readonly reconnectGraceMs: number;
+  private readonly maxRounds: number;
+  private readonly prepareTrack: GameOptions['prepareTrack'];
+  /** Increases on every transition so a late track preparation is ignored. */
+  private transitionSeq = 0;
+  private notifier: GameNotifier;
+  private rounds: Track[] = [];
+  private round: Round | null = null;
+  private lastReveal: RevealPayload | null = null;
+
+  constructor(options: GameOptions) {
+    this.tracks = options.tracks;
+    this.random = options.random ?? Math.random;
+    this.roundTimeoutMs = options.roundTimeoutMs ?? ROUND_SAFETY_TIMEOUT_MS;
+    this.reconnectGraceMs = options.reconnectGraceMs ?? RECONNECT_GRACE_MS;
+    this.maxRounds = options.maxRounds ?? Number.POSITIVE_INFINITY;
+    this.prepareTrack = options.prepareTrack;
+    this.notifier = withDefaults(options.notifier);
+  }
+
+  setNotifier(notifier: Partial<GameNotifier>): void {
+    this.notifier = withDefaults(notifier);
+  }
+
+  get totalRounds(): number {
+    return this.rounds.length;
+  }
+
+  get currentTrack(): Track | null {
+    return this.round?.track ?? null;
+  }
+
+  // ---------------------------------------------------------------- players
+
+  /** Join or rejoin with a persisted playerId. Also counts one more open connection. */
+  joinPlayer(playerId: string, rawName: string): JoinResult {
+    const id = String(playerId ?? '').trim();
+    if (!id || id.length > 64) return { ok: false, error: 'Identifiant joueur invalide.' };
+    const name = sanitizeName(rawName);
+    const existing = this.players.get(id);
+    if (!existing && !name) return { ok: false, error: 'Choisis un pseudo.' };
+
+    if (existing) {
+      if (name) existing.name = name;
+      existing.connections += 1;
+      this.onPlayerReconnected(existing);
+    } else {
+      // A new player joining mid-round plays from the next round on.
+      this.players.set(id, { id, name, connections: 1 });
+    }
+    this.notifier.stateChanged();
+    return { ok: true };
+  }
+
+  /** Called when one socket of the player closes. */
+  disconnectPlayer(playerId: string): void {
+    const player = this.players.get(playerId);
+    if (!player) return;
+    player.connections = Math.max(0, player.connections - 1);
+    if (player.connections > 0) return;
+
+    if (this.phase === 'LOBBY') {
+      // Nothing at stake yet: their phone rejoins automatically with the stored id.
+      this.players.delete(playerId);
+    } else if (this.phase === 'PLAYING_QCM' && this.round) {
+      const round = this.round;
+      if (round.eligible.has(playerId) && !round.answers.has(playerId) && !round.absent.has(playerId)) {
+        // "waiting": give them a grace period to come back.
+        const timer = setTimeout(() => this.markAbsent(playerId), this.reconnectGraceMs);
+        round.graceTimers.set(playerId, timer);
+      }
+    }
+    this.notifier.stateChanged();
+  }
+
+  isConnected(playerId: string): boolean {
+    return (this.players.get(playerId)?.connections ?? 0) > 0;
+  }
+
+  hasPlayer(playerId: string): boolean {
+    return this.players.has(playerId);
+  }
+
+  private onPlayerReconnected(player: Player): void {
+    const timer = this.round?.graceTimers.get(player.id);
+    if (timer) {
+      clearTimeout(timer);
+      this.round!.graceTimers.delete(player.id);
+    }
+  }
+
+  private markAbsent(playerId: string): void {
+    const round = this.round;
+    if (!round || this.phase !== 'PLAYING_QCM') return;
+    round.graceTimers.delete(playerId);
+    round.absent.add(playerId);
+    this.notifier.stateChanged();
+    this.endRoundIfEveryoneDone();
+  }
+
+  // ------------------------------------------------------------ transitions
+
+  startGame(): boolean {
+    if (this.phase !== 'LOBBY' || this.preparing) return false;
+    if (this.tracks.length === 0) return false;
+    this.scores = {};
+    this.lastReveal = null;
+    const playable = this.tracks.filter((t) => t.previewUrl || t.deezerId);
+    const pool = playable.length > 0 ? playable : this.tracks;
+    this.rounds = shuffle(pool, this.random).slice(0, Math.min(pool.length, this.maxRounds));
+    this.beginRound(0);
+    return true;
+  }
+
+  submitAnswer(playerId: string, roundIndex: number, choiceId: string): boolean {
+    const round = this.round;
+    if (this.phase !== 'PLAYING_QCM' || !round) return false;
+    if (roundIndex !== round.index) return false;
+    if (!round.eligible.has(playerId) || round.absent.has(playerId)) return false;
+    if (round.answers.has(playerId)) return false; // one attempt per round
+    const choices = round.choicesByPlayer.get(playerId);
+    if (!choices?.some((c) => c.id === choiceId)) return false;
+
+    const correct = choiceId === round.track.id;
+    const roundScores = (this.scores[round.index] ??= {});
+    let points = 0;
+    if (correct) {
+      const someoneAlreadyRight = [...round.answers.values()].some((a) => a.correct);
+      points = someoneAlreadyRight ? POINTS_CORRECT : POINTS_FIRST_CORRECT;
+    }
+    round.answers.set(playerId, { choiceId, correct });
+    roundScores[playerId] = points;
+
+    this.notifier.stateChanged();
+    this.endRoundIfEveryoneDone();
+    return true;
+  }
+
+  /** The host's <audio> reached the end of the preview. Takes precedence over everything else. */
+  audioEnded(roundIndex?: number): boolean {
+    if (this.phase !== 'PLAYING_QCM' || !this.round) return false;
+    if (roundIndex !== undefined && roundIndex !== this.round.index) return false;
+    this.endRound();
+    return true;
+  }
+
+  nextRound(): boolean {
+    if (this.phase !== 'REVEAL' || this.preparing) return false;
+    const next = this.roundIndex + 1;
+    if (next >= this.rounds.length) {
+      this.finish();
+    } else {
+      this.beginRound(next);
+    }
+    return true;
+  }
+
+  /** Admin: wipe the current round (scores, answers, timers) and replay it from 0s. */
+  restartRound(): boolean {
+    if ((this.phase !== 'PLAYING_QCM' && this.phase !== 'REVEAL') || this.roundIndex < 0) return false;
+    delete this.scores[this.roundIndex];
+    this.beginRound(this.roundIndex);
+    return true;
+  }
+
+  /** Admin: during a round go straight to REVEAL, during REVEAL go to the next round. */
+  skipRound(): boolean {
+    if (this.phase === 'PLAYING_QCM') {
+      this.endRound();
+      return true;
+    }
+    if (this.phase === 'REVEAL') return this.nextRound();
+    return false;
+  }
+
+  newGame(): boolean {
+    this.transitionSeq++;
+    this.preparing = false;
+    this.clearRoundTimers();
+    const wasPlaying = this.phase === 'PLAYING_QCM';
+    this.phase = 'LOBBY';
+    this.roundIndex = -1;
+    this.round = null;
+    this.rounds = [];
+    this.scores = {};
+    this.lastReveal = null;
+    for (const [id, player] of this.players) {
+      if (player.connections === 0) this.players.delete(id);
+    }
+    if (wasPlaying) this.notifier.audioStop();
+    this.notifier.stateChanged();
+    return true;
+  }
+
+  /** Refresh the track's preview URL if needed, then start the round. */
+  private beginRound(index: number): void {
+    const seq = ++this.transitionSeq;
+    const track = this.rounds[index];
+    if (!this.prepareTrack || !track) {
+      this.startRound(index);
+      return;
+    }
+    this.clearRoundTimers();
+    // Restarting mid-round: freeze the old round so late answers/timers are ignored.
+    if (this.phase === 'PLAYING_QCM') this.round = null;
+    this.preparing = true;
+    this.notifier.stateChanged();
+    this.prepareTrack(track)
+      .catch(() => track)
+      .then((fresh) => {
+        if (seq !== this.transitionSeq) return; // superseded by another admin action
+        this.rounds[index] = fresh;
+        this.preparing = false;
+        this.startRound(index);
+      });
+  }
+
+  /** True while a fresh preview URL is being fetched before a round. */
+  preparing = false;
+
+  private startRound(index: number): void {
+    this.preparing = false;
+    this.clearRoundTimers();
+    const track = this.rounds[index];
+    if (!track) {
+      this.finish();
+      return;
+    }
+    this.phase = 'PLAYING_QCM';
+    this.roundIndex = index;
+    this.lastReveal = null;
+
+    const eligible = new Set([...this.players.values()].filter((p) => p.connections > 0).map((p) => p.id));
+    const distractors = sample(
+      this.tracks.filter((t) => t.id !== track.id),
+      3,
+      this.random,
+    );
+    const options: Choice[] = [track, ...distractors].map((t) => ({ id: t.id, label: formatChoiceLabel(t) }));
+    const choicesByPlayer = new Map<string, Choice[]>();
+    for (const playerId of eligible) choicesByPlayer.set(playerId, shuffle(options, this.random));
+
+    this.round = {
+      index,
+      track,
+      startedAt: Date.now(),
+      choicesByPlayer,
+      eligible,
+      answers: new Map(),
+      absent: new Set(),
+      roundTimer: null,
+      graceTimers: new Map(),
+    };
+
+    if (eligible.size === 0) {
+      this.endRound();
+      return;
+    }
+
+    this.round.roundTimer = setTimeout(() => this.endRound(), this.roundTimeoutMs);
+    this.notifier.audioStart({ previewUrl: track.previewUrl, roundIndex: index });
+    this.notifier.stateChanged();
+  }
+
+  private endRoundIfEveryoneDone(): void {
+    const round = this.round;
+    if (this.phase !== 'PLAYING_QCM' || !round) return;
+    // A disconnected player who has not answered yet ("waiting") still blocks
+    // the early end until the 15s grace period marks them absent.
+    for (const playerId of round.eligible) {
+      if (!round.answers.has(playerId) && !round.absent.has(playerId)) return;
+    }
+    this.endRound();
+  }
+
+  private endRound(): void {
+    const round = this.round;
+    if (this.phase !== 'PLAYING_QCM' || !round) return;
+    this.clearRoundTimers();
+
+    const roundScores = (this.scores[round.index] ??= {});
+    for (const playerId of round.eligible) roundScores[playerId] ??= 0;
+
+    this.phase = 'REVEAL';
+    this.lastReveal = {
+      roundIndex: round.index,
+      correctTrack: round.track,
+      roundScores: [...round.eligible]
+        .map((playerId) => ({
+          playerId,
+          name: this.players.get(playerId)?.name ?? '?',
+          points: roundScores[playerId] ?? 0,
+          correct: round.answers.get(playerId)?.correct ?? false,
+          answered: round.answers.has(playerId),
+        }))
+        .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name)),
+      leaderboard: this.leaderboard(),
+    };
+    this.notifier.audioStop();
+    this.notifier.reveal(this.lastReveal);
+    this.notifier.stateChanged();
+  }
+
+  private finish(): void {
+    this.clearRoundTimers();
+    this.phase = 'FINISHED';
+    this.notifier.stateChanged();
+  }
+
+  private clearRoundTimers(): void {
+    const round = this.round;
+    if (!round) return;
+    if (round.roundTimer) clearTimeout(round.roundTimer);
+    round.roundTimer = null;
+    for (const timer of round.graceTimers.values()) clearTimeout(timer);
+    round.graceTimers.clear();
+  }
+
+  // -------------------------------------------------------------- snapshots
+
+  /** Total per player. While a round is being played its points stay hidden. */
+  totalScore(playerId: string, includeCurrentRound = this.phase !== 'PLAYING_QCM'): number {
+    let total = 0;
+    for (const [index, perPlayer] of Object.entries(this.scores)) {
+      if (!includeCurrentRound && Number(index) === this.roundIndex) continue;
+      total += perPlayer[playerId] ?? 0;
+    }
+    return total;
+  }
+
+  leaderboard(): LeaderboardEntry[] {
+    const entries = [...this.players.values()]
+      .map((p) => ({ playerId: p.id, name: p.name, score: this.totalScore(p.id) }))
+      .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    let rank = 0;
+    return entries.map((entry, i) => {
+      if (i === 0 || entries[i - 1]!.score !== entry.score) rank = i + 1;
+      return { ...entry, rank };
+    });
+  }
+
+  playerStatus(playerId: string): PlayerRoundStatus {
+    const round = this.round;
+    if (this.phase !== 'PLAYING_QCM' || !round || !round.eligible.has(playerId)) return 'idle';
+    if (round.answers.has(playerId)) return 'answered';
+    if (round.absent.has(playerId)) return 'absent';
+    if (!this.isConnected(playerId)) return 'waiting';
+    return 'answering';
+  }
+
+  private summary(player: Player): PlayerSummary {
+    return {
+      id: player.id,
+      name: player.name,
+      connected: player.connections > 0,
+      status: this.playerStatus(player.id),
+      score: this.totalScore(player.id),
+    };
+  }
+
+  private remainingMs(): number | null {
+    if (this.phase !== 'PLAYING_QCM' || !this.round) return null;
+    return Math.max(0, this.round.startedAt + this.roundTimeoutMs - Date.now());
+  }
+
+  hostState(): HostState {
+    const round = this.round;
+    return {
+      role: 'host',
+      phase: this.phase,
+      roundIndex: this.roundIndex,
+      totalRounds: this.rounds.length,
+      loading: this.preparing,
+      players: [...this.players.values()].map((p) => this.summary(p)),
+      audio:
+        this.phase === 'PLAYING_QCM' && round
+          ? { previewUrl: round.track.previewUrl, roundIndex: round.index, elapsedMs: Date.now() - round.startedAt }
+          : null,
+      remainingMs: this.remainingMs(),
+      reveal: this.phase === 'REVEAL' ? this.lastReveal : null,
+      leaderboard: this.leaderboard(),
+    };
+  }
+
+  playerState(playerId: string): PlayerState {
+    const player = this.players.get(playerId);
+    const round = this.round;
+    const status = this.playerStatus(playerId);
+    const playing = this.phase === 'PLAYING_QCM' && round && (status === 'answering' || status === 'answered');
+    let lastRound: PlayerState['lastRound'] = null;
+    if (this.phase === 'REVEAL' && this.lastReveal && round) {
+      const entry = this.lastReveal.roundScores.find((s) => s.playerId === playerId);
+      if (entry) {
+        lastRound = {
+          correctLabel: formatChoiceLabel(this.lastReveal.correctTrack),
+          points: entry.points,
+          correct: entry.correct,
+        };
+      }
+    }
+    return {
+      role: 'player',
+      phase: this.phase,
+      roundIndex: this.roundIndex,
+      totalRounds: this.rounds.length,
+      me: player ? this.summary(player) : null,
+      choices: playing ? (round.choicesByPlayer.get(playerId) ?? null) : null,
+      answerId: playing ? (round.answers.get(playerId)?.choiceId ?? null) : null,
+      remainingMs: this.remainingMs(),
+      lastRound,
+      leaderboard: this.leaderboard(),
+    };
+  }
+
+  /** Stop every timer (server shutdown, tests). */
+  dispose(): void {
+    this.clearRoundTimers();
+  }
+}
+
+function sanitizeName(raw: unknown): string {
+  return String(raw ?? '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, MAX_NAME_LENGTH);
+}
+
+function withDefaults(notifier: Partial<GameNotifier> = {}): GameNotifier {
+  return {
+    stateChanged: notifier.stateChanged ?? (() => {}),
+    audioStart: notifier.audioStart ?? (() => {}),
+    audioStop: notifier.audioStop ?? (() => {}),
+    reveal: notifier.reveal ?? (() => {}),
+  };
+}

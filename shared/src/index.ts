@@ -1,0 +1,130 @@
+/** Shared protocol types between the backend and the frontend. */
+
+export type GamePhase = 'LOBBY' | 'PLAYING_QCM' | 'REVEAL' | 'FINISHED';
+
+export interface Track {
+  id: string;
+  title: string;
+  artist: string;
+  previewUrl: string;
+  coverUrl: string;
+  /** Optional Deezer track id, used to refresh expiring preview URLs. */
+  deezerId?: number;
+}
+
+export interface Choice {
+  /** Track id of the proposed answer. */
+  id: string;
+  /** "Title - Artist" */
+  label: string;
+}
+
+/**
+ * Status of a player within the current round.
+ * - idle: not playing the current round (lobby, reveal, or joined mid-round)
+ * - answering: eligible, connected, has not validated yet
+ * - answered: validated an answer
+ * - waiting: disconnected before answering, server waits up to 15s
+ * - absent: did not come back in time, ignored for the rest of the round
+ */
+export type PlayerRoundStatus = 'idle' | 'answering' | 'answered' | 'waiting' | 'absent';
+
+export interface PlayerSummary {
+  id: string;
+  name: string;
+  connected: boolean;
+  status: PlayerRoundStatus;
+  score: number;
+}
+
+export interface LeaderboardEntry {
+  playerId: string;
+  name: string;
+  score: number;
+  rank: number;
+}
+
+export interface RoundScoreEntry {
+  playerId: string;
+  name: string;
+  points: number;
+  correct: boolean;
+  answered: boolean;
+}
+
+export interface RevealPayload {
+  roundIndex: number;
+  correctTrack: Track;
+  roundScores: RoundScoreEntry[];
+  leaderboard: LeaderboardEntry[];
+}
+
+export interface AudioStartPayload {
+  previewUrl: string;
+  roundIndex: number;
+}
+
+/** Snapshot of the room for the TV screen. Never contains the current track title while playing. */
+export interface HostState {
+  role: 'host';
+  phase: GamePhase;
+  roundIndex: number;
+  totalRounds: number;
+  /** A fresh preview URL is being fetched before the next round starts. */
+  loading: boolean;
+  players: PlayerSummary[];
+  /** Present while PLAYING_QCM, so a refreshed host can resume audio. */
+  audio: (AudioStartPayload & { elapsedMs: number }) | null;
+  /** Remaining milliseconds before the 32s safety timer ends the round. */
+  remainingMs: number | null;
+  reveal: RevealPayload | null;
+  leaderboard: LeaderboardEntry[];
+}
+
+export interface PlayerState {
+  role: 'player';
+  phase: GamePhase;
+  roundIndex: number;
+  totalRounds: number;
+  me: PlayerSummary | null;
+  /** Choices for the current round, in this player's own order. Null when not eligible. */
+  choices: Choice[] | null;
+  /** Choice validated by this player in the current round. */
+  answerId: string | null;
+  remainingMs: number | null;
+  /** This player's result once the round is revealed. */
+  lastRound: { correctLabel: string; points: number; correct: boolean } | null;
+  leaderboard: LeaderboardEntry[];
+}
+
+export type RoomState = HostState | PlayerState;
+
+export interface ServerToClientEvents {
+  'room:state': (state: RoomState) => void;
+  'audio:start': (payload: AudioStartPayload) => void;
+  'audio:stop': () => void;
+  'round:reveal': (payload: RevealPayload) => void;
+  'player:error': (payload: { message: string }) => void;
+}
+
+export interface ClientToServerEvents {
+  'host:join': () => void;
+  'host:startGame': () => void;
+  'host:nextRound': () => void;
+  'host:restartRound': () => void;
+  'host:skipRound': () => void;
+  'host:audioEnded': (payload?: { roundIndex: number }) => void;
+  'host:newGame': () => void;
+  'player:join': (payload: { playerId: string; name: string }) => void;
+  'qcm:answer': (payload: { roundIndex: number; choiceId: string }) => void;
+}
+
+export const ROUND_SAFETY_TIMEOUT_MS = 32_000;
+export const RECONNECT_GRACE_MS = 15_000;
+export const POINTS_FIRST_CORRECT = 2;
+export const POINTS_CORRECT = 1;
+export const MAX_NAME_LENGTH = 20;
+
+export function formatChoiceLabel(track: Pick<Track, 'title' | 'artist'>): string {
+  return `${track.title} - ${track.artist}`;
+}

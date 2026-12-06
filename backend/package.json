@@ -1,0 +1,27 @@
+{
+  "name": "@blindtest/backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "NODE_ENV=production tsx src/server.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "playlist:resolve": "tsx scripts/resolve-deezer.ts"
+  },
+  "dependencies": {
+    "@blindtest/shared": "*",
+    "@fastify/static": "^9.0.0",
+    "fastify": "^5.6.1",
+    "socket.io": "^4.8.1",
+    "tsx": "^4.20.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "socket.io-client": "^4.8.4",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
