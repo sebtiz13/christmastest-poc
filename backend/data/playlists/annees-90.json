@@ -49,7 +49,10 @@
       "title": "My Heart Will Go On",
       "artist": "Céline Dion",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Le morceau de flûte à bec du collège"
+      ]
     },
     {
       "id": "je-sais-pas-celine-dion",
@@ -105,7 +108,10 @@
       "title": "La Tribu de Dana",
       "artist": "Manau",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "La Tribu de Dora"
+      ]
     },
     {
       "id": "ma-benz-supreme-ntm",
@@ -182,7 +188,10 @@
       "title": "Tomber la chemise",
       "artist": "Zebda",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Tomber le pantalon"
+      ]
     },
     {
       "id": "fais-moi-une-place-julien-clerc",
@@ -196,7 +205,10 @@
       "title": "Belle",
       "artist": "Garou, Daniel Lavoie, Patrick Fiori",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Belle-maman"
+      ]
     },
     {
       "id": "le-temps-des-cathedrales-bruno-pelletier",
@@ -217,7 +229,10 @@
       "title": "Barbie Girl",
       "artist": "Aqua",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Ken, viens chercher ta copine"
+      ]
     },
     {
       "id": "wannabe-spice-girls",
@@ -238,7 +253,10 @@
       "title": "Macarena",
       "artist": "Los Del Rio",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "La danse du mariage de tonton Gérard"
+      ]
     },
     {
       "id": "mr-vain-culture-beat",
@@ -252,7 +270,10 @@
       "title": "What Is Love",
       "artist": "Haddaway",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Baby don't hurt me (le hochement de tête)"
+      ]
     },
     {
       "id": "rhythm-is-a-dancer-snap",
@@ -266,21 +287,30 @@
       "title": "Blue (Da Ba Dee)",
       "artist": "Eiffel 65",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Ah ba dis donc, dis donc"
+      ]
     },
     {
       "id": "coco-jamboo-mr-president",
       "title": "Coco Jamboo",
       "artist": "Mr. President",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Coco l'asticot"
+      ]
     },
     {
       "id": "saturday-night-whigfield",
       "title": "Saturday Night",
       "artist": "Whigfield",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Samedi soir sur la Terre"
+      ]
     },
     {
       "id": "gangsta-s-paradise-coolio",
@@ -378,7 +408,10 @@
       "title": "Mambo No. 5",
       "artist": "Lou Bega",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Mambo n°6 (le retour)"
+      ]
     },
     {
       "id": "believe-cher",
@@ -462,7 +495,10 @@
       "title": "Dur dur d'être bébé !",
       "artist": "Jordy",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Dur dur d'être parent"
+      ]
     },
     {
       "id": "bouge-de-la-mc-solaar",
@@ -581,7 +617,10 @@
       "title": "Ameno",
       "artist": "Era",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Amen... no ?"
+      ]
     },
     {
       "id": "sweat-a-la-la-la-la-long-inner-circle",
@@ -609,7 +648,10 @@
       "title": "Freed from Desire",
       "artist": "Gala",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Na na na na na (chant de supporters)"
+      ]
     },
     {
       "id": "children-robert-miles",
@@ -630,21 +672,30 @@
       "title": "I Like to Move It",
       "artist": "Reel 2 Real",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "La danse du Roi Julian (Madagascar)"
+      ]
     },
     {
       "id": "cotton-eye-joe-rednex",
       "title": "Cotton Eye Joe",
       "artist": "Rednex",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Coton-tige Joe"
+      ]
     },
     {
       "id": "tic-tic-tac-carrapicho",
       "title": "Tic Tic Tac",
       "artist": "Carrapicho",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "La pub des Tic Tac"
+      ]
     },
     {
       "id": "gonna-make-you-sweat-everybody-dance-now-c-c-music-factory",

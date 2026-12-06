@@ -246,6 +246,14 @@ onBeforeUnmount(() => {
               <option v-for="n in roundOptions" :key="n" :value="n">{{ n === 0 ? 'Toute la playlist' : n }}</option>
             </select>
           </label>
+          <label class="rounds">
+            <input
+              type="checkbox"
+              :checked="state.settings.jokes"
+              @change="configure({ jokes: ($event.target as HTMLInputElement).checked })"
+            />
+            Réponses blagues dans le QCM 🤡
+          </label>
         </div>
         <button class="btn big" :disabled="state?.loading" @click="startGame">
           {{ state?.loading ? 'Chargement…' : '🎬 Lancer la partie' }}

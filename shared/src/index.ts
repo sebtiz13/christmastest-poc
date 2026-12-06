@@ -15,6 +15,8 @@ export interface Track {
    * the recording (e.g. "Friends - The Rembrandts" → "I'll Be There for You The Rembrandts").
    */
   search?: string;
+  /** Funny wrong answers (pun, ad reference…); one may replace a wrong choice in the MCQ. */
+  jokes?: string[];
 }
 
 export interface Choice {
@@ -79,6 +81,8 @@ export interface GameSettings {
   playlistId: string;
   /** Rounds per game; 0 = the whole playlist. */
   rounds: number;
+  /** Propose a joke answer when the track has some. */
+  jokes: boolean;
 }
 
 /** Snapshot of the room for the TV screen. Never contains the current track title while playing. */

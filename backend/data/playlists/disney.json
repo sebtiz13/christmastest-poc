@@ -7,7 +7,10 @@
       "title": "Hakuna Matata",
       "artist": "Le Roi Lion",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Ma tata Josiane"
+      ]
     },
     {
       "id": "l-histoire-de-la-vie-le-roi-lion",
@@ -42,7 +45,10 @@
       "title": "Libérée, délivrée",
       "artist": "La Reine des neiges",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Libérée, délivrée... de mes impôts"
+      ]
     },
     {
       "id": "je-voudrais-un-bonhomme-de-neige-la-reine-des-neiges",
@@ -77,7 +83,10 @@
       "title": "Sous l'océan",
       "artist": "La Petite Sirène",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Le générique de Bob l'éponge"
+      ]
     },
     {
       "id": "partir-la-bas-la-petite-sirene",
@@ -98,7 +107,10 @@
       "title": "Ce rêve bleu",
       "artist": "Aladdin",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Le rêve des Schtroumpfs"
+      ]
     },
     {
       "id": "je-suis-ton-meilleur-ami-aladdin",
@@ -203,7 +215,10 @@
       "title": "Supercalifragilisticexpialidocious",
       "artist": "Mary Poppins",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Supercalifragi-quoi ?"
+      ]
     },
     {
       "id": "un-morceau-de-sucre-mary-poppins",
@@ -224,7 +239,10 @@
       "title": "Heigh-Ho",
       "artist": "Blanche-Neige et les Sept Nains",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Hey Oh (Tragédie)"
+      ]
     },
     {
       "id": "un-jour-mon-prince-viendra-blanche-neige-et-les-sept-nains",
@@ -266,7 +284,10 @@
       "title": "Ne parlons pas de Bruno",
       "artist": "Encanto",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Ne parlons pas de Bruno Mars"
+      ]
     },
     {
       "id": "sous-pression-encanto",

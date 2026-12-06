@@ -36,7 +36,11 @@ le nombre de manches :
 | `disney.json` | 🏰 Disney (VF) : « Chanson - Film » | 42 |
 | `series.json` | 📺 Génériques : « Série - Interprète » | 49 |
 
-Format : `{ "name", "order", "tracks": [{ id, title, artist, previewUrl, coverUrl, deezerId?, search? }] }`.
+Format : `{ "name", "order", "tracks": [{ id, title, artist, previewUrl, coverUrl, deezerId?, search?, jokes? }] }`.
+
+`jokes` : 1 ou 2 réponses blagues (jeu de mots, référence à une pub…), par ex. `["Toutouyoutou", "118 218"]`
+pour *Gym Tonic*. Quand un titre en a, l'une d'elles remplace un des mauvais choix du QCM (0 point).
+Désactivable dans le lobby (« Réponses blagues dans le QCM »).
 `title` et `artist` forment le libellé affiché (« Title - Artist ») ; `search` est une requête Deezer libre
 quand le libellé n'est pas le titre de l'enregistrement (génériques). Pour ajouter une playlist, dépose
 un nouveau fichier JSON dans le dossier.

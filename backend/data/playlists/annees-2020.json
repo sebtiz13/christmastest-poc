@@ -7,7 +7,10 @@
       "title": "Bande organisée",
       "artist": "Jul",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Les tontons au barbecue"
+      ]
     },
     {
       "id": "tout-l-univers-gjon-s-tears",
@@ -329,14 +332,20 @@
       "title": "Dance Monkey",
       "artist": "Tones and I",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "La danse du singe"
+      ]
     },
     {
       "id": "jerusalema-master-kg",
       "title": "Jerusalema",
       "artist": "Master KG",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Le flashmob des pompiers"
+      ]
     },
     {
       "id": "calm-down-rema",
@@ -357,7 +366,10 @@
       "title": "Espresso",
       "artist": "Sabrina Carpenter",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Expresso sans sucre"
+      ]
     },
     {
       "id": "birds-of-a-feather-billie-eilish",
@@ -371,7 +383,10 @@
       "title": "APT.",
       "artist": "ROSÉ",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Apéro ! Apéro !"
+      ]
     },
     {
       "id": "die-with-a-smile-lady-gaga",
@@ -497,7 +512,10 @@
       "title": "Popcorn salé",
       "artist": "Santa",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Popcorn sucré"
+      ]
     },
     {
       "id": "maman-louane",
@@ -518,7 +536,10 @@
       "title": "Abracadabra",
       "artist": "Lady Gaga",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Gérard Majax en soirée"
+      ]
     },
     {
       "id": "watermelon-sugar-harry-styles",

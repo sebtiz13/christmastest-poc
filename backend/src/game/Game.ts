@@ -45,6 +45,8 @@ export interface GameOptions {
   reconnectGraceMs?: number;
   /** Default number of rounds per game (capped by the playlist size). */
   maxRounds?: number;
+  /** Offer a joke answer when the track has some (default true). */
+  jokes?: boolean;
   /**
    * Called right before a round starts, to fetch a fresh preview URL
    * (Deezer preview links expire after ~30 minutes). Errors are swallowed:
@@ -80,6 +82,9 @@ interface Round {
   graceTimers: Map<string, ReturnType<typeof setTimeout>>;
 }
 
+/** Choice id of the joke answer: never a track id, so always wrong. */
+export const JOKE_CHOICE_ID = '__joke__';
+
 export type JoinResult = { ok: true } | { ok: false; error: string };
 
 export class Game {
@@ -93,6 +98,7 @@ export class Game {
   private playlistId: string;
   /** Rounds per game chosen by the host (0 = whole playlist). */
   private roundsSetting: number;
+  private jokesEnabled: boolean;
   private readonly random: () => number;
   private readonly roundTimeoutMs: number;
   private readonly reconnectGraceMs: number;
@@ -108,6 +114,7 @@ export class Game {
     this.playlists = options.playlists ?? [{ id: 'default', name: 'Playlist', tracks: options.tracks ?? [] }];
     this.playlistId = this.playlists[0]?.id ?? '';
     this.roundsSetting = options.maxRounds ?? 0;
+    this.jokesEnabled = options.jokes ?? true;
     this.random = options.random ?? Math.random;
     this.roundTimeoutMs = options.roundTimeoutMs ?? ROUND_SAFETY_TIMEOUT_MS;
     this.reconnectGraceMs = options.reconnectGraceMs ?? RECONNECT_GRACE_MS;
@@ -129,7 +136,7 @@ export class Game {
   }
 
   get settings(): GameSettings {
-    return { playlistId: this.playlistId, rounds: this.roundsSetting };
+    return { playlistId: this.playlistId, rounds: this.roundsSetting, jokes: this.jokesEnabled };
   }
 
   /** Host picks the playlist and the number of rounds (lobby only). */
@@ -144,6 +151,7 @@ export class Game {
       if (!Number.isFinite(rounds) || rounds < 0) return false;
       this.roundsSetting = rounds;
     }
+    if (settings.jokes !== undefined) this.jokesEnabled = Boolean(settings.jokes);
     this.notifier.stateChanged();
     return true;
   }
@@ -358,12 +366,15 @@ export class Game {
     this.lastReveal = null;
 
     const eligible = new Set([...this.players.values()].filter((p) => p.connections > 0).map((p) => p.id));
+    // A joke answer (if the track has some and the host enabled them) replaces one wrong choice.
+    const joke = this.jokesEnabled && track.jokes?.length ? sample(track.jokes, 1, this.random)[0] : undefined;
     const distractors = sample(
       this.tracks.filter((t) => t.id !== track.id),
-      3,
+      joke ? 2 : 3,
       this.random,
     );
     const options: Choice[] = [track, ...distractors].map((t) => ({ id: t.id, label: formatChoiceLabel(t) }));
+    if (joke) options.push({ id: JOKE_CHOICE_ID, label: joke });
     const choicesByPlayer = new Map<string, Choice[]>();
     for (const playerId of eligible) choicesByPlayer.set(playerId, shuffle(options, this.random));
 

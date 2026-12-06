@@ -7,7 +7,10 @@
       "title": "Papaoutai",
       "artist": "Stromae",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Papa est au garage"
+      ]
     },
     {
       "id": "formidable-stromae",
@@ -133,7 +136,10 @@
       "title": "Sapés comme jamais",
       "artist": "Maître Gims",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Sapés comme Jamel"
+      ]
     },
     {
       "id": "est-ce-que-tu-m-aimes-maitre-gims",
@@ -196,7 +202,10 @@
       "title": "Djadja",
       "artist": "Aya Nakamura",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Jean-Jacques"
+      ]
     },
     {
       "id": "pookie-aya-nakamura",
@@ -238,7 +247,10 @@
       "title": "Je bois et puis je danse",
       "artist": "Brigitte",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Je bois et puis je dors"
+      ]
     },
     {
       "id": "le-lac-julien-dore",
@@ -357,7 +369,10 @@
       "title": "Get Lucky",
       "artist": "Daft Punk",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Get Lucky Luke"
+      ]
     },
     {
       "id": "uptown-funk-mark-ronson",
@@ -385,7 +400,10 @@
       "title": "Despacito",
       "artist": "Luis Fonsi",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Des pastis, toi ?"
+      ]
     },
     {
       "id": "rolling-in-the-deep-adele",
@@ -413,14 +431,20 @@
       "title": "Gangnam Style",
       "artist": "PSY",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "La danse du cheval invisible"
+      ]
     },
     {
       "id": "call-me-maybe-carly-rae-jepsen",
       "title": "Call Me Maybe",
       "artist": "Carly Rae Jepsen",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Rappelle-moi plus tard"
+      ]
     },
     {
       "id": "somebody-that-i-used-to-know-gotye",
@@ -462,7 +486,10 @@
       "title": "Prayer in C",
       "artist": "Lilly Wood and the Prick",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Prière en do majeur"
+      ]
     },
     {
       "id": "waves-mr-probz",
@@ -595,7 +622,10 @@
       "title": "Ego",
       "artist": "Willy William",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Lego"
+      ]
     },
     {
       "id": "mi-gente-j-balvin",
@@ -609,7 +639,10 @@
       "title": "Bim Bam toi",
       "artist": "Carla",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Bim Bam Boum"
+      ]
     },
     {
       "id": "elle-me-dit-mika",

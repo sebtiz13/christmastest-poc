@@ -7,14 +7,20 @@
       "title": "All I Want for Christmas Is You",
       "artist": "Mariah Carey",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "All I Want for Christmas Is Wifi"
+      ]
     },
     {
       "id": "last-christmas",
       "title": "Last Christmas",
       "artist": "Wham!",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Whamageddon (t'as perdu)"
+      ]
     },
     {
       "id": "jingle-bell-rock",
@@ -42,7 +48,10 @@
       "title": "Feliz Navidad",
       "artist": "José Feliciano",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Félix Navidad (le chat)"
+      ]
     },
     {
       "id": "santa-tell-me",
@@ -98,7 +107,10 @@
       "title": "Petit Papa Noël",
       "artist": "Tino Rossi",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Petit Papa Amazon"
+      ]
     },
     {
       "id": "mistletoe",
@@ -112,7 +124,10 @@
       "title": "Jingle Bells",
       "artist": "Frank Sinatra",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Jingle Bells, Batman smells"
+      ]
     },
     {
       "id": "white-christmas",

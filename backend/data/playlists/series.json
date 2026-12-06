@@ -8,7 +8,10 @@
       "artist": "The Rembrandts",
       "previewUrl": "",
       "coverUrl": "",
-      "search": "I'll Be There for You The Rembrandts"
+      "search": "I'll Be There for You The Rembrandts",
+      "jokes": [
+        "Clap clap clap clap"
+      ]
     },
     {
       "id": "game-of-thrones-ramin-djawadi",
@@ -16,7 +19,10 @@
       "artist": "Ramin Djawadi",
       "previewUrl": "",
       "coverUrl": "",
-      "search": "Main Title Game of Thrones Ramin Djawadi"
+      "search": "Main Title Game of Thrones Ramin Djawadi",
+      "jokes": [
+        "Le générique de Kaamelott"
+      ]
     },
     {
       "id": "stranger-things-kyle-dixon-michael-stein",
@@ -256,7 +262,10 @@
       "artist": "Jung Jae-il",
       "previewUrl": "",
       "coverUrl": "",
-      "search": "Way Back Then Jung Jae-il"
+      "search": "Way Back Then Jung Jae-il",
+      "jokes": [
+        "1, 2, 3, soleil"
+      ]
     },
     {
       "id": "sherlock-david-arnold",
@@ -288,7 +297,10 @@
       "artist": "Jimmy Jamison",
       "previewUrl": "",
       "coverUrl": "",
-      "search": "I'm Always Here Jimmy Jamison"
+      "search": "I'm Always Here Jimmy Jamison",
+      "jokes": [
+        "Alerte à Palavas-les-Flots"
+      ]
     },
     {
       "id": "macgyver-randy-edelman",
@@ -296,7 +308,10 @@
       "artist": "Randy Edelman",
       "previewUrl": "",
       "coverUrl": "",
-      "search": "MacGyver Theme Randy Edelman"
+      "search": "MacGyver Theme Randy Edelman",
+      "jokes": [
+        "MacDonald (le générique)"
+      ]
     },
     {
       "id": "k-2000-stu-phillips",
@@ -304,7 +319,10 @@
       "artist": "Stu Phillips",
       "previewUrl": "",
       "coverUrl": "",
-      "search": "Knight Rider Theme Stu Phillips"
+      "search": "Knight Rider Theme Stu Phillips",
+      "jokes": [
+        "K 2001 : l'Odyssée de l'espace"
+      ]
     },
     {
       "id": "l-agence-tous-risques-mike-post",
@@ -320,7 +338,10 @@
       "artist": "Barry De Vorzon",
       "previewUrl": "",
       "coverUrl": "",
-      "search": "Nadia's Theme Barry De Vorzon"
+      "search": "Nadia's Theme Barry De Vorzon",
+      "jokes": [
+        "La musique d'attente de la CAF"
+      ]
     },
     {
       "id": "dallas-jerrold-immel",
@@ -336,7 +357,10 @@
       "artist": "Lalo Schifrin",
       "previewUrl": "",
       "coverUrl": "",
-      "search": "Mission: Impossible Theme Lalo Schifrin"
+      "search": "Mission: Impossible Theme Lalo Schifrin",
+      "jokes": [
+        "Mission : se lever le lundi"
+      ]
     },
     {
       "id": "code-lyoko-noam-kaniel",

@@ -49,7 +49,10 @@
       "title": "Take On Me",
       "artist": "a-ha",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Toc toc, qui est là ?"
+      ]
     },
     {
       "id": "wake-me-up-before-you-go-go-wham",
@@ -98,7 +101,10 @@
       "title": "Never Gonna Give You Up",
       "artist": "Rick Astley",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Rickroll (t'as perdu)"
+      ]
     },
     {
       "id": "smalltown-boy-bronski-beat",
@@ -119,21 +125,30 @@
       "title": "Self Control",
       "artist": "Raf",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Self Service (Raf de chez Ikea)"
+      ]
     },
     {
       "id": "vamos-a-la-playa-righeira",
       "title": "Vamos a la playa",
       "artist": "Righeira",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Vamos à la plage (avec les tongs)"
+      ]
     },
     {
       "id": "words-f-r-david",
       "title": "Words",
       "artist": "F. R. David",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Ouordz donte come izi"
+      ]
     },
     {
       "id": "born-in-the-u-s-a-bruce-springsteen",
@@ -196,7 +211,10 @@
       "title": "Les Démons de minuit",
       "artist": "Images",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Les Démons de midi (après la cantine)"
+      ]
     },
     {
       "id": "partenaire-particulier-partenaire-particulier",
@@ -210,7 +228,10 @@
       "title": "Femme libérée",
       "artist": "Cookie Dingler",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Femme libérée, délivrée"
+      ]
     },
     {
       "id": "tous-les-cris-les-s-o-s-daniel-balavoine",
@@ -287,7 +308,10 @@
       "title": "Joe le taxi",
       "artist": "Vanessa Paradis",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Joe le VTC"
+      ]
     },
     {
       "id": "marcia-baila-les-rita-mitsouko",
@@ -434,7 +458,10 @@
       "title": "Viens boire un p'tit coup à la maison",
       "artist": "Licence IV",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Viens boire un p'tit Spritz à la maison"
+      ]
     },
     {
       "id": "africa-rose-laurens",
@@ -448,14 +475,21 @@
       "title": "Nuit de folie",
       "artist": "Début de Soirée",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Nuit de folie au camping des Flots Bleus"
+      ]
     },
     {
       "id": "la-danse-des-canards-j-j-lionel",
       "title": "La Danse des canards",
       "artist": "J.J. Lionel",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Le Poussin Piou",
+        "Coin-coin (remix mariage)"
+      ]
     },
     {
       "id": "en-rouge-et-noir-jeanne-mas",
@@ -665,14 +699,20 @@
       "title": "Eye of the Tiger",
       "artist": "Survivor",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Musique de motivation pour aller à la salle"
+      ]
     },
     {
       "id": "the-final-countdown-europe",
       "title": "The Final Countdown",
       "artist": "Europe",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Le compte à rebours du Nouvel An"
+      ]
     },
     {
       "id": "livin-on-a-prayer-bon-jovi",

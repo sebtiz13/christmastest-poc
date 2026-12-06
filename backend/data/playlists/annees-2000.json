@@ -77,7 +77,11 @@
       "title": "Mon cœur, mon amour",
       "artist": "Anaïs",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Tulutulututu",
+        "Toutoutoutou"
+      ]
     },
     {
       "id": "les-mots-mylene-farmer",
@@ -105,7 +109,10 @@
       "title": "Hey Oh",
       "artist": "Tragédie",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Hé ho, on rentre du boulot"
+      ]
     },
     {
       "id": "sexy-pour-moi-tragedie",
@@ -119,7 +126,10 @@
       "title": "Un monde parfait",
       "artist": "Ilona Mitrecey",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Un monde sans lundi"
+      ]
     },
     {
       "id": "ma-philosophie-amel-bent",
@@ -147,7 +157,10 @@
       "title": "Moi... Lolita",
       "artist": "Alizée",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Moi... Lolotte"
+      ]
     },
     {
       "id": "j-en-ai-marre-alizee",
@@ -161,7 +174,10 @@
       "title": "Tu es foutu",
       "artist": "In-Grid",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "T'es fou, toi"
+      ]
     },
     {
       "id": "relax-take-it-easy-mika",
@@ -182,7 +198,10 @@
       "title": "Dragostea din tei",
       "artist": "O-Zone",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Numa numa yé"
+      ]
     },
     {
       "id": "ella-elle-l-a-kate-ryan",
@@ -315,7 +334,10 @@
       "title": "Ça m'énerve",
       "artist": "Helmut Fritz",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Le lundi matin, ça m'agace"
+      ]
     },
     {
       "id": "comme-des-enfants-cur-de-pirate",
@@ -525,14 +547,20 @@
       "title": "Call on Me",
       "artist": "Eric Prydz",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Le cours de step du club de gym"
+      ]
     },
     {
       "id": "satisfaction-benny-benassi",
       "title": "Satisfaction",
       "artist": "Benny Benassi",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Push the button (de la perceuse)"
+      ]
     },
     {
       "id": "sexy-bitch-david-guetta",
@@ -574,7 +602,10 @@
       "title": "Fous ta cagoule",
       "artist": "Fatal Bazooka",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Fous ton bonnet (il fait froid)"
+      ]
     },
     {
       "id": "mauvaise-foi-nocturne-fatal-bazooka",
@@ -616,7 +647,10 @@
       "title": "Alors on danse",
       "artist": "Stromae",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Alors on dîne"
+      ]
     },
     {
       "id": "jeune-et-con-saez",
@@ -689,11 +723,15 @@
       "coverUrl": ""
     },
     {
-      "id": "hey-mama-the-black-eyed-peas",
-      "title": "Hey Mama",
-      "artist": "The Black Eyed Peas",
+      "id": "gym-tonic-bob-sinclar",
+      "title": "Gym Tonic",
+      "artist": "Bob Sinclar",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "jokes": [
+        "Toutouyoutou",
+        "118 218"
+      ]
     },
     {
       "id": "sexyback-justin-timberlake",

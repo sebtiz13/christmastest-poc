@@ -31,7 +31,7 @@ describe('playlist selection', () => {
       { id: 'a', name: 'A', trackCount: 30 },
       { id: 'b', name: 'B', trackCount: 8 },
     ]);
-    expect(game.settings).toEqual({ playlistId: 'a', rounds: 15 });
+    expect(game.settings).toEqual({ playlistId: 'a', rounds: 15, jokes: true });
     game.startGame();
     expect(game.totalRounds).toBe(15);
     game.dispose();
@@ -54,6 +54,42 @@ describe('playlist selection', () => {
     expect(game.configure({ rounds: -1 })).toBe(false);
     game.startGame();
     expect(game.configure({ playlistId: 'b' })).toBe(false);
+    game.dispose();
+  });
+});
+
+describe('joke answers', () => {
+  const tracks = Array.from({ length: 6 }, (_, i) => ({
+    id: `t${i}`,
+    title: `T${i}`,
+    artist: 'A',
+    previewUrl: 'x',
+    coverUrl: '',
+    jokes: ['Toutouyoutou', '118 218'],
+  }));
+
+  it('replaces one wrong choice with a joke, worth 0 point', () => {
+    const game = new Game({ tracks });
+    game.joinPlayer('p', 'P');
+    game.joinPlayer('q', 'Q');
+    game.startGame();
+    const choices = game.playerState('p').choices!;
+    expect(choices).toHaveLength(4);
+    const jokes = choices.filter((c) => ['Toutouyoutou', '118 218'].includes(c.label));
+    expect(jokes).toHaveLength(1);
+    expect(choices.map((c) => c.id)).toContain(game.currentTrack!.id);
+    game.submitAnswer('p', 0, jokes[0]!.id);
+    game.submitAnswer('q', 0, game.currentTrack!.id);
+    expect(game.scores[0]).toEqual({ p: 0, q: 2 });
+    game.dispose();
+  });
+
+  it('can be turned off in the lobby', () => {
+    const game = new Game({ tracks });
+    game.joinPlayer('p', 'P');
+    expect(game.configure({ jokes: false })).toBe(true);
+    game.startGame();
+    expect(game.playerState('p').choices!.every((c) => c.id.startsWith('t'))).toBe(true);
     game.dispose();
   });
 });
