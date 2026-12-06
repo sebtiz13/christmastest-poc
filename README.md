@@ -26,8 +26,9 @@ Variables : `PORT` (3000), `HOST` (0.0.0.0), `ROUNDS` (nombre de manches par dé
 
 ## Playlists et audio
 
-Chaque fichier de `backend/data/playlists/` est une playlist, choisie sur `/host` dans le lobby avec
-le nombre de manches :
+Chaque fichier de `backend/data/playlists/` est une playlist. Dans le lobby de `/host`, on en coche
+une ou plusieurs (bouton « 🔀 Toutes »), mélangées ensemble ; les mauvaises réponses viennent toujours de
+la playlist du titre joué. On y choisit aussi le nombre de manches :
 
 | Fichier | Playlist | Titres |
 | --- | --- | --- |
@@ -36,7 +37,7 @@ le nombre de manches :
 | `disney.json` | 🏰 Disney (VF) : « Chanson - Film » | 42 |
 | `series.json` | 📺 Génériques : « Série - Interprète » | 49 |
 
-Format : `{ "name", "order", "tracks": [{ id, title, artist, previewUrl, coverUrl, deezerId?, search?, jokes? }] }`.
+Format : `{ "name", "order", "tracks": [{ id, title, artist, previewUrl, coverUrl, deezerId?, search?, jokes?, validate? }] }`.
 
 `jokes` : 1 ou 2 réponses blagues (jeu de mots, référence à une pub…), par ex. `["Toutouyoutou", "118 218"]`
 pour *Gym Tonic*. Quand un titre en a, l'une d'elles remplace un des mauvais choix du QCM (0 point).
@@ -61,6 +62,27 @@ Le script affiche ce que Deezer a trouvé pour chaque titre : vérifie surtout D
 et les génériques, et corrige à la main le `deezerId` si besoin.
 
 Si un extrait ne peut pas être lu, `/host` affiche une alerte avec « Passer la manche ».
+
+### Valider les titres (CLI interactif)
+
+```bash
+npm run playlist:validate                  # toutes les playlists
+npm run playlist:validate -- disney noel   # seulement celles-ci
+npm run playlist:validate -- --all         # revérifier aussi les titres déjà validés
+npm run playlist:validate -- --report      # sans questions : liste les titres sans résultat Deezer
+```
+
+Pour chaque titre sans `validate`, le script affiche la version trouvée sur Deezer (titre, artiste, album),
+le lien de l'extrait et de la page Deezer, puis demande : `y` valide, `n` pas la bonne version (colle
+l'ID ou le lien Deezer de la bonne, ou laisse vide pour la marquer invalide), `o` ouvrir l'extrait dans le
+navigateur, `s` passer, `q` quitter. Chaque réponse est enregistrée aussitôt dans le JSON :
+`"validate": true` (ignoré la prochaine fois) ou `false` (jamais joué en partie).
+
+## Anti-veille
+
+`/host` et `/play` demandent un *Screen Wake Lock* pour que la TV et les téléphones ne se mettent pas en
+veille. L'API n'existe qu'en contexte sécurisé (https ou localhost) : sur une adresse LAN en `http://`,
+un repli (NoSleep.js, vidéo muette en boucle) s'active au premier appui sur l'écran.
 
 ## Vérifications
 

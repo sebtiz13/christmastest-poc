@@ -233,6 +233,8 @@ h1, h2, h3 { margin: 0; }
   cursor: pointer;
 }
 .playlist.selected { border-color: var(--gold); background: rgba(242, 193, 78, 0.15); }
+.playlist.selected .pl-name::after { content: ' ✓'; color: var(--gold); }
+.playlist.all { border-style: dashed; }
 .pl-name { font-weight: 700; font-size: 1.05rem; }
 .pl-count { font-size: 0.85rem; color: var(--muted); }
 .rounds { display: flex; align-items: center; gap: 0.8rem; color: var(--muted); }

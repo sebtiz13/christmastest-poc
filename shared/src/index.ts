@@ -17,6 +17,11 @@ export interface Track {
   search?: string;
   /** Funny wrong answers (pun, ad reference…); one may replace a wrong choice in the MCQ. */
   jokes?: string[];
+  /**
+   * Set by `npm run playlist:validate`: true = preview checked OK,
+   * false = wrong or missing audio (never played in a game).
+   */
+  validate?: boolean;
 }
 
 export interface Choice {
@@ -78,7 +83,8 @@ export interface PlaylistInfo {
 }
 
 export interface GameSettings {
-  playlistId: string;
+  /** Selected playlists, shuffled together. */
+  playlistIds: string[];
   /** Rounds per game; 0 = the whole playlist. */
   rounds: number;
   /** Propose a joke answer when the track has some. */

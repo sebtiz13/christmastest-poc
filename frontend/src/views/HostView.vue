@@ -4,6 +4,7 @@ import QRCode from 'qrcode';
 import type { GameSettings, HostState, PlayerRoundStatus } from '@blindtest/shared';
 import { createSocket } from '../socket';
 import { useCountdown } from '../composables/useCountdown';
+import { useWakeLock } from '../composables/useWakeLock';
 import Leaderboard from '../components/Leaderboard.vue';
 import Podium from '../components/Podium.vue';
 
@@ -12,6 +13,7 @@ const SILENCE =
   'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 
 const socket = createSocket();
+useWakeLock();
 const state = ref<HostState | null>(null);
 const connected = ref(false);
 const audio = ref<HTMLAudioElement | null>(null);
@@ -143,9 +145,27 @@ const roundOptions = computed(() => {
   const current = state.value?.settings.rounds;
   return current !== undefined && !base.includes(current) ? [...base, current].sort((a, b) => (a || 1e9) - (b || 1e9)) : base;
 });
-const playlistName = computed(
-  () => state.value?.playlists.find((p) => p.id === state.value?.settings.playlistId)?.name ?? '',
+const selectedIds = computed(() => state.value?.settings.playlistIds ?? []);
+const allSelected = computed(
+  () => !!state.value && state.value.playlists.every((p) => selectedIds.value.includes(p.id)),
 );
+const selectedTrackCount = computed(
+  () => state.value?.playlists.filter((p) => selectedIds.value.includes(p.id)).reduce((n, p) => n + p.trackCount, 0) ?? 0,
+);
+const playlistName = computed(() => {
+  const names = state.value?.playlists.filter((p) => selectedIds.value.includes(p.id)).map((p) => p.name) ?? [];
+  return names.length > 2 ? `${names.length} playlists` : names.join(' + ');
+});
+
+/** Toggle one playlist; at least one stays selected. */
+function togglePlaylist(id: string) {
+  const ids = selectedIds.value.includes(id) ? selectedIds.value.filter((p) => p !== id) : [...selectedIds.value, id];
+  if (ids.length > 0) configure({ playlistIds: ids });
+}
+function toggleAll() {
+  const playlists = state.value?.playlists ?? [];
+  configure({ playlistIds: allSelected.value ? playlists.slice(0, 1).map((p) => p.id) : playlists.map((p) => p.id) });
+}
 const newGame = () => socket.emit('host:newGame');
 function resumeAudio() {
   adminOpen.value = false;
@@ -240,12 +260,17 @@ onBeforeUnmount(() => {
         </ul>
         <div v-if="state" class="settings">
           <div class="playlist-grid">
+            <button class="playlist all" :class="{ selected: allSelected }" @click="toggleAll">
+              <span class="pl-name">🔀 Toutes</span>
+              <span class="pl-count">{{ selectedTrackCount }} titres sélectionnés</span>
+            </button>
             <button
               v-for="pl in state.playlists"
               :key="pl.id"
               class="playlist"
-              :class="{ selected: pl.id === state.settings.playlistId }"
-              @click="configure({ playlistId: pl.id })"
+              :class="{ selected: selectedIds.includes(pl.id) }"
+              :aria-pressed="selectedIds.includes(pl.id)"
+              @click="togglePlaylist(pl.id)"
             >
               <span class="pl-name">{{ pl.name }}</span>
               <span class="pl-count">{{ pl.trackCount }} titres</span>

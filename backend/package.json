@@ -9,7 +9,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "playlist:resolve": "tsx scripts/resolve-deezer.ts"
+    "playlist:resolve": "tsx scripts/resolve-deezer.ts",
+    "playlist:validate": "tsx scripts/validate-playlists.ts"
   },
   "dependencies": {
     "@blindtest/shared": "*",

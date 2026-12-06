@@ -2,7 +2,11 @@
   "name": "christmastest-poc",
   "private": true,
   "type": "module",
-  "workspaces": ["shared", "backend", "frontend"],
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
   "scripts": {
     "dev": "npm run dev --workspace backend & npm run dev --workspace frontend",
     "dev:backend": "npm run dev --workspace backend",
@@ -11,7 +15,10 @@
     "start": "npm run start --workspace backend",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspace backend",
-    "playlist:resolve": "npm run playlist:resolve --workspace backend"
+    "playlist:resolve": "npm run playlist:resolve --workspace backend --",
+    "playlist:validate": "npm run playlist:validate --workspace backend --"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

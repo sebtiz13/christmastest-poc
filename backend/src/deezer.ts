@@ -7,7 +7,7 @@ import type { Track } from '@blindtest/shared';
  */
 const API = 'https://api.deezer.com';
 
-interface DeezerTrack {
+export interface DeezerTrack {
   id: number;
   title: string;
   preview: string;

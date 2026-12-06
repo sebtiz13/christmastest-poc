@@ -97,7 +97,7 @@ export class Game {
 
   private readonly players = new Map<string, Player>();
   private readonly playlists: Playlist[];
-  private playlistId: string;
+  private playlistIds: string[];
   /** Rounds per game chosen by the host (0 = whole playlist). */
   private roundsSetting: number;
   private jokesEnabled: boolean;
@@ -114,7 +114,7 @@ export class Game {
 
   constructor(options: GameOptions) {
     this.playlists = options.playlists ?? [{ id: 'default', name: 'Playlist', tracks: options.tracks ?? [] }];
-    this.playlistId = this.playlists[0]?.id ?? '';
+    this.playlistIds = this.playlists[0] ? [this.playlists[0].id] : [];
     this.roundsSetting = options.maxRounds ?? 0;
     this.jokesEnabled = options.jokes ?? true;
     this.random = options.random ?? Math.random;
@@ -132,21 +132,49 @@ export class Game {
     return this.rounds.length;
   }
 
-  /** Tracks of the selected playlist. */
+  private selectedPlaylists(): Playlist[] {
+    return this.playlists.filter((p) => this.playlistIds.includes(p.id));
+  }
+
+  /**
+   * Tracks of every selected playlist, merged. A song present in several
+   * playlists (same id, or same title + artist) is kept once.
+   */
   get tracks(): Track[] {
-    return this.playlists.find((p) => p.id === this.playlistId)?.tracks ?? [];
+    const seen = new Set<string>();
+    const tracks: Track[] = [];
+    for (const playlist of this.selectedPlaylists()) {
+      for (const track of playlist.tracks) {
+        const key = `${track.title}|${track.artist}`.toLowerCase();
+        if (seen.has(track.id) || seen.has(key)) continue;
+        seen.add(track.id).add(key);
+        tracks.push(track);
+      }
+    }
+    return tracks;
+  }
+
+  /**
+   * Wrong answers come from the same playlist as the song, so that choices stay
+   * consistent (same decade, "Song - Film" for Disney…) when playlists are mixed.
+   */
+  private distractorPool(track: Track): Track[] {
+    const own = this.selectedPlaylists().find((p) => p.tracks.some((t) => t.id === track.id));
+    const pool = (own?.tracks ?? this.tracks).filter((t) => t.id !== track.id);
+    return pool.length >= 3 ? pool : this.tracks.filter((t) => t.id !== track.id);
   }
 
   get settings(): GameSettings {
-    return { playlistId: this.playlistId, rounds: this.roundsSetting, jokes: this.jokesEnabled };
+    return { playlistIds: [...this.playlistIds], rounds: this.roundsSetting, jokes: this.jokesEnabled };
   }
 
-  /** Host picks the playlist and the number of rounds (lobby only). */
+  /** Host picks the playlists and the number of rounds (lobby only). */
   configure(settings: Partial<GameSettings>): boolean {
     if (this.phase !== 'LOBBY' || this.preparing) return false;
-    if (settings.playlistId !== undefined) {
-      if (!this.playlists.some((p) => p.id === settings.playlistId)) return false;
-      this.playlistId = settings.playlistId;
+    if (settings.playlistIds !== undefined) {
+      const ids = [...new Set(Array.isArray(settings.playlistIds) ? settings.playlistIds.map(String) : [])];
+      if (ids.length === 0 || !ids.every((id) => this.playlists.some((p) => p.id === id))) return false;
+      this.playlistIds = ids;
     }
     if (settings.rounds !== undefined) {
       const rounds = Math.floor(Number(settings.rounds));
@@ -241,8 +269,9 @@ export class Game {
     if (this.tracks.length === 0) return false;
     this.scores = {};
     this.lastReveal = null;
-    const playable = this.tracks.filter((t) => t.previewUrl || t.deezerId);
-    const pool = playable.length > 0 ? playable : this.tracks;
+    // Songs marked `validate: false` by the validation script never play.
+    const pool = this.tracks.filter((t) => t.validate !== false);
+    if (pool.length === 0) return false;
     const count = this.roundsSetting > 0 ? Math.min(pool.length, this.roundsSetting) : pool.length;
     this.rounds = shuffle(pool, this.random).slice(0, count);
     this.beginRound(0);
@@ -385,7 +414,7 @@ export class Game {
     // A joke answer (if the track has some and the host enabled them) replaces one wrong choice.
     const joke = this.jokesEnabled && track.jokes?.length ? sample(track.jokes, 1, this.random)[0] : undefined;
     const distractors = sample(
-      this.tracks.filter((t) => t.id !== track.id),
+      this.distractorPool(track),
       joke ? 2 : 3,
       this.random,
     );

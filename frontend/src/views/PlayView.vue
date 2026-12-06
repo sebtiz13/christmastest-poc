@@ -4,11 +4,13 @@ import { MAX_NAME_LENGTH, type PlayerState } from '@blindtest/shared';
 import { createSocket } from '../socket';
 import { getPlayerId, storedName } from '../composables/playerIdentity';
 import { useCountdown } from '../composables/useCountdown';
+import { useWakeLock } from '../composables/useWakeLock';
 import Leaderboard from '../components/Leaderboard.vue';
 import Podium from '../components/Podium.vue';
 
 const playerId = getPlayerId();
 const socket = createSocket();
+useWakeLock();
 const state = ref<PlayerState | null>(null);
 const connected = ref(false);
 const nameInput = ref(storedName.get());

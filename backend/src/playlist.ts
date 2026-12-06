@@ -57,6 +57,7 @@ export function parsePlaylist(raw: unknown): Track[] {
     };
     if (typeof item.deezerId === 'number') track.deezerId = item.deezerId;
     if (typeof item.search === 'string' && item.search.trim()) track.search = item.search.trim();
+    if (typeof item.validate === 'boolean') track.validate = item.validate;
     if (Array.isArray(item.jokes)) {
       const jokes = item.jokes.map((j) => String(j).trim()).filter(Boolean);
       if (jokes.length) track.jokes = jokes;
