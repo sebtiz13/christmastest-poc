@@ -1,0 +1,11 @@
+apiVersion: v2
+name: blindtest
+description: Multiplayer music quiz (TV host screen + phone players), Fastify/Socket.io backend and Vue frontend.
+type: application
+# Both are overwritten by the release workflow with the GitHub release version.
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/sebtiz13/christmastest-poc
+sources:
+  - https://github.com/sebtiz13/christmastest-poc
+keywords: [blindtest, quiz, music, socket.io]

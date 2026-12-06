@@ -1,0 +1,12 @@
+Blind test {{ .Chart.AppVersion }} deployed.
+
+{{- if .Values.ingress.enabled }}
+  TV (host):   http{{ if .Values.ingress.tls.enabled }}s{{ end }}://{{ .Values.ingress.host }}/host
+  Phones:      http{{ if .Values.ingress.tls.enabled }}s{{ end }}://{{ .Values.ingress.host }}/play
+{{- if not .Values.ingress.tls.enabled }}
+
+  Tip: enable TLS (ingress.tls.enabled) so phones can use the Screen Wake Lock API.
+{{- end }}
+{{- else }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "blindtest.fullname" . }}-frontend 8080:80
+{{- end }}

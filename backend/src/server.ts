@@ -21,7 +21,8 @@ export async function buildServer({ game, serveFrontend = true }: BuildOptions) 
 
   // LAN addresses so the TV can build a QR code reachable from the phones.
   app.get('/api/info', async () => ({ lanAddresses: lanAddresses() }));
-  app.get('/api/health', async () => ({ ok: true }));
+  // Probed every few seconds by Kubernetes: keep it out of the logs.
+  app.get('/api/health', { logLevel: 'warn' }, async () => ({ ok: true }));
 
   if (serveFrontend && existsSync(FRONTEND_DIST)) {
     await app.register(fastifyStatic, { root: FRONTEND_DIST });

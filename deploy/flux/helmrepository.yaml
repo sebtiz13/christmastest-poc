@@ -1,0 +1,14 @@
+# Helm charts published by the release workflow to ghcr.io (OCI registry).
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: blindtest
+  namespace: blindtest
+spec:
+  type: oci
+  url: oci://ghcr.io/sebtiz13/charts
+  interval: 10m
+  # Only needed if the ghcr.io packages are private: a docker-registry secret
+  # with a GitHub token that has read:packages.
+  # secretRef:
+  #   name: ghcr-pull

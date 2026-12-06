@@ -110,3 +110,63 @@ frontend/  Vue 3 + Vite ; views/HostView.vue, views/PlayView.vue
 Événements : `host:join`, `host:startGame`, `host:nextRound`, `host:restartRound`, `host:skipRound`,
 `host:audioEnded`, `host:newGame`, `player:join`, `qcm:answer` → `room:state`, `audio:start`,
 `audio:stop`, `round:reveal`, `player:error`.
+
+## Docker et Kubernetes
+
+### Images
+
+Deux images, construites depuis la racine du dépôt :
+
+```bash
+docker build -f backend/Dockerfile -t blindtest-backend .    # Node 22, port 3000 (Socket.io + /api)
+docker build -f frontend/Dockerfile -t blindtest-frontend .  # nginx non-root, port 8080 (fichiers statiques)
+```
+
+Le frontend ne sert que les fichiers statiques : `/socket.io` et `/api` sont routés vers le backend par l'Ingress.
+Les deux tournent en utilisateur non-root avec un système de fichiers en lecture seule (+ `/tmp` en écriture).
+
+### CI (`.github/workflows/ci.yml`)
+
+| Événement | Ce qui est fait |
+| --- | --- |
+| Pull request | tests, typecheck, `helm lint`, build des images (sans publication) |
+| Push sur `main` | idem + images publiées en `:main` et `:sha-…` |
+| Release GitHub `vX.Y.Z` publiée | images `:X.Y.Z`, `:X.Y`, `:latest` + chart Helm `X.Y.Z` sur `oci://ghcr.io/<owner>/charts/blindtest` |
+
+Images : `ghcr.io/sebtiz13/christmastest-poc-backend` et `ghcr.io/sebtiz13/christmastest-poc-frontend`
+(amd64 + arm64). Les paquets ghcr.io sont privés à leur création : rends-les publics dans
+*Packages → Package settings*, ou ajoute un secret de pull (voir `imagePullSecrets` et `secretRef`).
+
+### Chart Helm (`deploy/helm/blindtest`)
+
+Deployments + Services backend et frontend, Ingress (`/socket.io` et `/api` → backend, `/` → frontend),
+`DNSEndpoint` external-dns optionnel. Le backend garde la partie en mémoire : il tourne toujours en
+**un seul pod** (stratégie `Recreate`). Valeurs principales :
+
+```yaml
+ingress:
+  className: nginx
+  host: blindtest.example.com
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"   # WebSocket
+  tls:
+    enabled: true          # https = Screen Wake Lock disponible sur les téléphones
+dnsEndpoint:
+  enabled: true
+  targets: [203.0.113.10]  # IP du load balancer de l'ingress
+backend:
+  env:
+    ROUNDS: "15"
+  playlists:
+    existingConfigMap: ""  # ConfigMap de fichiers <id>.json pour remplacer les playlists
+```
+
+### Flux (`deploy/flux`)
+
+`HelmRepository` (OCI, `oci://ghcr.io/sebtiz13/charts`) + `HelmRelease` avec `version: ">=0.1.0"` :
+à chaque release GitHub, la CI publie une nouvelle version de la chart (dont `appVersion` = tag des
+images) et Flux la déploie tout seul dans les 10 minutes. Adapte les `values` (hôte, IP), puis ajoute
+le dossier à ton dépôt Flux (il contient un `kustomization.yaml`).
+
+Pour publier une version : crée une release GitHub avec un tag `v1.0.0`.

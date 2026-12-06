@@ -1,0 +1,95 @@
+# Default values for blindtest.
+
+nameOverride: ""
+fullnameOverride: ""
+
+# Secrets to pull the images, if the ghcr.io packages are private.
+imagePullSecrets: []
+#  - name: ghcr-pull
+
+backend:
+  image:
+    repository: ghcr.io/sebtiz13/christmastest-poc-backend
+    # Defaults to the chart appVersion (= the GitHub release version).
+    tag: ""
+    pullPolicy: IfNotPresent
+  # The game keeps its single room in memory: the backend must run as exactly
+  # one pod (no replicas, Recreate strategy so two pods never overlap).
+  env:
+    # Default number of rounds per game (the host can change it in the lobby).
+    ROUNDS: "15"
+    LOG_LEVEL: info
+  extraEnv: []
+  # Replace the bundled playlists with your own: a ConfigMap whose keys are
+  # <playlist-id>.json files (same format as backend/data/playlists).
+  playlists:
+    existingConfigMap: ""
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 384Mi
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/sebtiz13/christmastest-poc-frontend
+    tag: ""
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: 10m
+      memory: 16Mi
+    limits:
+      memory: 64Mi
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+
+service:
+  type: ClusterIP
+
+ingress:
+  enabled: true
+  className: ""
+  # Socket.io uses WebSockets: with ingress-nginx, raise the timeouts, e.g.
+  #   nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+  #   nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+  # and for HTTPS with cert-manager:
+  #   cert-manager.io/cluster-issuer: letsencrypt
+  annotations: {}
+  host: blindtest.example.com
+  tls:
+    enabled: false
+    # Defaults to <release>-tls.
+    secretName: ""
+
+# external-dns DNSEndpoint (needs the external-dns CRD source: --source=crd).
+dnsEndpoint:
+  enabled: false
+  # Defaults to ingress.host.
+  dnsName: ""
+  recordType: A
+  recordTTL: 300
+  # IP(s) of your ingress load balancer (A record) or a hostname (CNAME).
+  targets: []
+  #  - 203.0.113.10
+  labels: {}
+  annotations: {}

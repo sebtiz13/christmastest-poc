@@ -1,0 +1,47 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: blindtest
+  namespace: blindtest
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: blindtest
+      # Any new GitHub release publishes a new chart version (with the matching
+      # image tag as appVersion): Flux checks the registry every 10 minutes and
+      # upgrades automatically. Pin it (e.g. "1.2.x") to only take patches.
+      version: ">=0.1.0"
+      sourceRef:
+        kind: HelmRepository
+        name: blindtest
+      interval: 10m
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    # The backend runs a single pod with the game in memory: an upgrade
+    # restarts the current game.
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+  values:
+    # imagePullSecrets:
+    #   - name: ghcr-pull
+    ingress:
+      className: nginx
+      host: blindtest.example.com
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+      tls:
+        enabled: true
+    dnsEndpoint:
+      enabled: true
+      recordType: A
+      targets:
+        - 203.0.113.10 # IP of your ingress controller's load balancer
+    backend:
+      env:
+        ROUNDS: "15"
