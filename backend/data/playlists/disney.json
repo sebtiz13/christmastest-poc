@@ -48,28 +48,32 @@
       "coverUrl": "",
       "jokes": [
         "Libérée, délivrée... de mes impôts"
-      ]
+      ],
+      "deezerId": 72427143
     },
     {
       "id": "je-voudrais-un-bonhomme-de-neige-la-reine-des-neiges",
       "title": "Je voudrais un bonhomme de neige",
       "artist": "La Reine des neiges",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "deezerId": 72427140
     },
     {
       "id": "en-ete-la-reine-des-neiges",
       "title": "En été",
       "artist": "La Reine des neiges",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "deezerId": 72427145
     },
     {
       "id": "le-renouveau-la-reine-des-neiges",
       "title": "Le Renouveau",
       "artist": "La Reine des neiges",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "deezerId": 72427141
     },
     {
       "id": "dans-un-autre-monde-la-reine-des-neiges-2",
@@ -311,11 +315,12 @@
       "coverUrl": ""
     },
     {
-      "id": "cruella-d-enfer-les-101-dalmatiens",
-      "title": "Cruella d'Enfer",
-      "artist": "Les 101 Dalmatiens",
+      "id": "l-amour-est-un-cadeau-la-reine-des-neiges",
+      "title": "L'amour est un cadeau",
+      "artist": "La Reine des neiges",
       "previewUrl": "",
-      "coverUrl": ""
+      "coverUrl": "",
+      "deezerId": 72427142
     }
   ]
 }

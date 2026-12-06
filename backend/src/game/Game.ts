@@ -78,6 +78,8 @@ interface Round {
   /** Insertion order = arrival order of `qcm:answer`. */
   answers: Map<string, Answer>;
   absent: Set<string>;
+  /** When the host's audio will reach its end, as reported by the host. */
+  audioEndsAt: number | null;
   roundTimer: ReturnType<typeof setTimeout> | null;
   graceTimers: Map<string, ReturnType<typeof setTimeout>>;
 }
@@ -279,6 +281,20 @@ export class Game {
     return true;
   }
 
+  /**
+   * The host's audio is playing with `remainingMs` left: the countdown shown to
+   * everyone follows the real end of the preview (~30s) instead of the 32s
+   * safety timer, which stays as a fallback.
+   */
+  audioPlaying(roundIndex: number, remainingMs: number): boolean {
+    const round = this.round;
+    if (this.phase !== 'PLAYING_QCM' || !round || roundIndex !== round.index) return false;
+    if (!Number.isFinite(remainingMs) || remainingMs < 0) return false;
+    round.audioEndsAt = Date.now() + Math.min(remainingMs, this.roundTimeoutMs);
+    this.notifier.stateChanged();
+    return true;
+  }
+
   nextRound(): boolean {
     if (this.phase !== 'REVEAL' || this.preparing) return false;
     const next = this.roundIndex + 1;
@@ -386,6 +402,7 @@ export class Game {
       eligible,
       answers: new Map(),
       absent: new Set(),
+      audioEndsAt: null,
       roundTimer: null,
       graceTimers: new Map(),
     };
@@ -498,7 +515,9 @@ export class Game {
 
   private remainingMs(): number | null {
     if (this.phase !== 'PLAYING_QCM' || !this.round) return null;
-    return Math.max(0, this.round.startedAt + this.roundTimeoutMs - Date.now());
+    const safetyEnd = this.round.startedAt + this.roundTimeoutMs;
+    const end = this.round.audioEndsAt ? Math.min(this.round.audioEndsAt, safetyEnd) : safetyEnd;
+    return Math.max(0, end - Date.now());
   }
 
   hostState(): HostState {
@@ -544,6 +563,7 @@ export class Game {
       roundIndex: this.roundIndex,
       totalRounds: this.rounds.length,
       me: player ? this.summary(player) : null,
+      roundId: round?.startedAt ?? null,
       choices: playing ? (round.choicesByPlayer.get(playerId) ?? null) : null,
       answerId: playing ? (round.answers.get(playerId)?.choiceId ?? null) : null,
       remainingMs: this.remainingMs(),

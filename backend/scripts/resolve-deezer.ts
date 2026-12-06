@@ -29,7 +29,7 @@ for (const playlist of playlists) {
       track.deezerId = found.id;
       track.coverUrl = found.album?.cover_xl || found.album?.cover_big || track.coverUrl;
       track.previewUrl = '';
-      console.log(`✓ ${track.title} - ${track.artist} → ${found.id} (${found.title} - ${found.artist?.name ?? '?'})`);
+      console.log(`✓ ${track.title} - ${track.artist} → ${found.id} (${found.title} - ${found.artist?.name ?? '?'}, album « ${found.album?.title ?? '?'} »)`);
     } catch (err) {
       failures++;
       console.warn(`✗ ${track.title} - ${track.artist}: ${(err as Error).message}`);

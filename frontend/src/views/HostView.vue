@@ -75,6 +75,17 @@ function stopAudio() {
   audioBlocked.value = false;
 }
 
+/** Tell the server when the preview really ends, so the countdown matches the music. */
+function onAudioPlaying() {
+  audioBlocked.value = false;
+  const el = audio.value;
+  if (!el || !current || !Number.isFinite(el.duration)) return;
+  socket.emit('host:audioPlaying', {
+    roundIndex: current.roundIndex,
+    remainingMs: Math.max(0, (el.duration - el.currentTime) * 1000),
+  });
+}
+
 function onAudioEnded() {
   if (current) socket.emit('host:audioEnded', { roundIndex: current.roundIndex });
 }
@@ -183,7 +194,7 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="host">
-    <audio ref="audio" preload="auto" @ended="onAudioEnded" @error="onAudioError" @playing="audioBlocked = false" />
+    <audio ref="audio" preload="auto" @ended="onAudioEnded" @error="onAudioError" @playing="onAudioPlaying" />
 
     <div v-if="audioBlocked" class="banner warn" role="button" @click="tryPlay">
       🔇 Le navigateur a bloqué le son. <strong>Cliquer pour relancer l'audio</strong>

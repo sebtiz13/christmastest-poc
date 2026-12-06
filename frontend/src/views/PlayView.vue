@@ -66,13 +66,15 @@ socket.on('player:error', ({ message }) => {
   storedName.clear();
 });
 
-// New round (or restarted round): reset the local selection.
-watch(
-  () => [state.value?.roundIndex, state.value?.choices] as const,
-  () => {
-    selected.value = state.value?.answerId ?? null;
-  },
+// New round (or restarted round): reset the local selection. Every room:state
+// carries a new choices array, so compare a stable key, not the array itself,
+// or another player's answer would wipe this player's pending selection.
+const roundKey = computed(() =>
+  state.value?.choices ? `${state.value.roundIndex}:${state.value.roundId}` : '',
 );
+watch(roundKey, () => {
+  selected.value = state.value?.answerId ?? null;
+});
 
 onBeforeUnmount(() => socket.close());
 </script>

@@ -375,3 +375,30 @@ describe('host snapshot', () => {
     expect(game.hostState().audio).toMatchObject({ roundIndex: 0, previewUrl: game.currentTrack!.previewUrl });
   });
 });
+
+describe('countdown', () => {
+  it('follows the real end of the audio reported by the host', () => {
+    const { game } = setup();
+    game.startGame();
+    expect(game.hostState().remainingMs).toBe(32_000);
+    vi.advanceTimersByTime(500);
+    expect(game.audioPlaying(0, 29_500)).toBe(true);
+    expect(game.hostState().remainingMs).toBe(29_500);
+    expect(game.playerState('alice').remainingMs).toBe(29_500);
+    expect(game.audioPlaying(1, 10_000)).toBe(false);
+    // Never beyond the 32s safety timer.
+    game.audioPlaying(0, 60_000);
+    expect(game.hostState().remainingMs).toBe(31_500);
+  });
+});
+
+describe('player snapshot', () => {
+  it('gives a new roundId when a round is restarted', () => {
+    const { game } = setup();
+    game.startGame();
+    const first = game.playerState('alice').roundId;
+    vi.advanceTimersByTime(1_000);
+    game.restartRound();
+    expect(game.playerState('alice').roundId).not.toBe(first);
+  });
+});

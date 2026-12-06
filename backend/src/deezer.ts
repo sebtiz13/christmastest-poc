@@ -12,7 +12,7 @@ interface DeezerTrack {
   title: string;
   preview: string;
   artist?: { name: string };
-  album?: { cover_xl?: string; cover_big?: string };
+  album?: { title?: string; cover_xl?: string; cover_big?: string };
   error?: unknown;
 }
 
@@ -40,8 +40,9 @@ export function createDeezerClient(options: DeezerOptions = {}) {
   }
 
   async function query(q: string): Promise<DeezerTrack | null> {
-    const data = (await get(`/search?q=${encodeURIComponent(q)}&limit=1`)) as { data?: DeezerTrack[] };
-    return data.data?.[0] ?? null;
+    const data = (await get(`/search?q=${encodeURIComponent(q)}&limit=10`)) as { data?: DeezerTrack[] };
+    // Some catalogue entries have no 30s preview: take the first playable one.
+    return data.data?.find((t) => t.preview) ?? null;
   }
 
   /** Find the recording of a playlist entry: its `search` query, else strict title/artist, else free text. */
@@ -54,7 +55,10 @@ export function createDeezerClient(options: DeezerOptions = {}) {
 
   /** Return the track with a fresh previewUrl (and coverUrl if missing). */
   async function refreshTrack(track: Track): Promise<Track> {
-    const found = track.deezerId ? await getTrack(track.deezerId) : await search(track);
+    let found: DeezerTrack | null = null;
+    if (track.deezerId) found = await getTrack(track.deezerId).catch(() => null);
+    // Pinned id gone or without preview: fall back to a search.
+    if (!found?.preview) found = await search(track);
     if (!found?.preview) return track;
     return {
       ...track,

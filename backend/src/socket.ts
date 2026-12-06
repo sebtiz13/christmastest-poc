@@ -51,6 +51,12 @@ export function attachGame(io: BlindTestServer, game: Game): void {
     socket.on('host:skipRound', hostOnly(() => game.skipRound()));
     socket.on('host:newGame', hostOnly(() => game.newGame()));
     socket.on(
+      'host:audioPlaying',
+      hostOnly((payload: { roundIndex: number; remainingMs: number }) =>
+        game.audioPlaying(Number(payload?.roundIndex), Number(payload?.remainingMs)),
+      ),
+    );
+    socket.on(
       'host:audioEnded',
       hostOnly((payload?: { roundIndex: number }) => game.audioEnded(payload?.roundIndex)),
     );

@@ -110,6 +110,8 @@ export interface PlayerState {
   roundIndex: number;
   totalRounds: number;
   me: PlayerSummary | null;
+  /** Changes every time a round starts (also on restart). */
+  roundId: number | null;
   /** Choices for the current round, in this player's own order. Null when not eligible. */
   choices: Choice[] | null;
   /** Choice validated by this player in the current round. */
@@ -138,6 +140,7 @@ export interface ClientToServerEvents {
   'host:restartRound': () => void;
   'host:skipRound': () => void;
   'host:audioEnded': (payload?: { roundIndex: number }) => void;
+  'host:audioPlaying': (payload: { roundIndex: number; remainingMs: number }) => void;
   'host:newGame': () => void;
   'player:join': (payload: { playerId: string; name: string }) => void;
   'qcm:answer': (payload: { roundIndex: number; choiceId: string }) => void;
